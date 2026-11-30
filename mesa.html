@@ -2144,6 +2144,7 @@ function toast(m, ms = 2800) { const t = $('#toast'); t.textContent = m; t.class
 const S = Object.assign({micId: '', camId: '', outId: '', hq: true, ns: true, gate: -60, cq: 'med', sq: 'hd', selfVol: .8, stageVol: .9, monVol: .8, musicVol: .6, sfxVol: .9, ambVol: .6, coverMusic: true, coverVol: .7, voiceVol: 1, loop: true, vols: {}}, lsGet('mesa2-s', {}));
 const saveS = () => lsSet('mesa2-s', S);
 if (!S.aec9) { S.hq = false; S.aec9 = true; saveS(); }
+if (!S.sq10) { S.sq = 'fluido'; S.sq10 = true; saveS(); }
 const IC = {
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/>',
   cam: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
@@ -3059,7 +3060,7 @@ function setSelfMon(on) { hearSelf = on; if (selfMon) selfMon.gain.setTargetAtTi
    ===================================================================== */
 let devices = [], camStream = null, camTrack = null, phTrack = null, hearSelf = false, deaf = false;
 const CQ = {low: {n: 'Leve · 360p 15fps', w: 640, h: 360, fps: 15, br: 350000}, med: {n: 'Normal · 540p 24fps', w: 960, h: 540, fps: 24, br: 800000}, high: {n: 'Alta · 720p 30fps', w: 1280, h: 720, fps: 30, br: 1500000}};
-const SQ = {auto: {n: 'Leve · 720p 30fps', w: 1280, h: 720, fps: 30, br: 2500000, pref: 'balanced', hint: 'motion'}, hd: {n: 'Alta · 1080p 30fps', w: 1920, h: 1080, fps: 30, br: 4500000, pref: 'balanced', hint: 'motion'}, max: {n: 'Máxima · 1080p 60fps', w: 1920, h: 1080, fps: 60, br: 8000000, pref: 'maintain-framerate', hint: 'motion'}, text: {n: 'Texto nítido · 1440p 15fps', w: 2560, h: 1440, fps: 15, br: 6000000, pref: 'maintain-resolution', hint: 'detail'}};
+const SQ = {fluido: {n: 'Fluida · 720p 30fps (recomendada)', w: 1280, h: 720, fps: 30, br: 2200000, pref: 'maintain-framerate', hint: 'motion'}, auto: {n: 'Leve · 720p 30fps', w: 1280, h: 720, fps: 30, br: 2500000, pref: 'balanced', hint: 'motion'}, hd: {n: 'Alta · 1080p 30fps', w: 1920, h: 1080, fps: 30, br: 4500000, pref: 'balanced', hint: 'motion'}, max: {n: 'Máxima · 1080p 60fps', w: 1920, h: 1080, fps: 60, br: 8000000, pref: 'maintain-framerate', hint: 'motion'}, text: {n: 'Texto nítido · 1440p 15fps', w: 2560, h: 1440, fps: 15, br: 6000000, pref: 'maintain-resolution', hint: 'detail'}};
 async function refreshDevices() { try { devices = await navigator.mediaDevices.enumerateDevices(); } catch (e) { devices = []; } }
 if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', async () => { await refreshDevices(); if ($('#devPanel')) fillDevPanel($('#devPanel')); });
 const btRe = /hands[- ]?free|headset|bluetooth|\bbt\b|airpods|buds|ag audio|wh-|wf-|jbl|tune|soundcore/i;
@@ -3126,7 +3127,8 @@ function opusTune(sdp, stereo, br) {
   if (re.test(sdp)) return sdp.replace(re, (all, p) => 'a=fmtp:' + pt + ' ' + p.split(';').map(x => x.trim()).filter(x => x && !/^(stereo|sprop-stereo|maxaveragebitrate|maxplaybackrate|useinbandfec)=/.test(x)).concat(add).join(';'));
   return sdp.replace(m[0], m[0] + '\r\na=fmtp:' + pt + ' ' + add.join(';'));
 }
-const SDP_STAGE = s => opusTune(s, true, 192000);
+function preferH264(sdp) { try { const ls = sdp.split('\r\n'), mi = ls.findIndex(l => l.startsWith('m=video')); if (mi < 0) return sdp; const pts = []; ls.forEach(l => { const m = l.match(/^a=rtpmap:(\d+) H264\/90000/); if (m) pts.push(m[1]); }); if (!pts.length) return sdp; const good = pts.filter(pt => ls.some(l => l.startsWith('a=fmtp:' + pt + ' ') && /packetization-mode=1/.test(l) && /profile-level-id=42e0/.test(l))); const first = good.length ? good : pts; const rtx = []; ls.forEach(l => { const m = l.match(/^a=fmtp:(\d+) apt=(\d+)$/); if (m && first.includes(m[2])) rtx.push(m[1]); }); const parts = ls[mi].split(' '), list = parts.slice(3), pri = [...first, ...rtx].filter(p => list.includes(p)); ls[mi] = [...parts.slice(0, 3), ...pri, ...list.filter(p => !pri.includes(p))].join(' '); return ls.join('\r\n'); } catch (e) { return sdp; } }
+const SDP_STAGE = s => preferH264(opusTune(s, true, 192000));
 const SDP_AV = s => opusTune(s, true, 96000);
 function setNet(ok, txt) { const n = $('#net'); n.className = 'net ' + (ok === true ? 'ok' : ok === false ? 'bad' : ''); $('#netTxt').textContent = txt; }
 function genCode() { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
@@ -3144,11 +3146,12 @@ async function tuneSenders(call, kind) {
     if (!s.track) continue;
     const p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}];
     if (s.track.kind === 'audio') { p.encodings[0].maxBitrate = kind === 'stage' ? 192000 : 96000; p.encodings[0].priority = 'high'; p.encodings[0].networkPriority = 'high'; }
-    else if (kind === 'stage') { const q = SQ[S.sq] || SQ.hd; p.encodings[0].maxBitrate = q.br; p.encodings[0].maxFramerate = q.fps; p.degradationPreference = q.pref; }
+    else if (kind === 'stage') { const q = SQ[S.sq] || SQ.fluido, sc = call._sc || 1, br = Math.min(q.br, Math.max(900000, 9000000 / Math.max(1, stageCalls.size))); p.encodings[0].maxBitrate = Math.round(br / sc); p.encodings[0].maxFramerate = q.fps; p.encodings[0].scaleResolutionDownBy = sc; p.degradationPreference = q.pref; }
     else { const q = CQ[S.cq] || CQ.med; p.encodings[0].maxBitrate = q.br; p.encodings[0].maxFramerate = q.fps; }
     try { await s.setParameters(p); } catch (e) {}
   }
 }
+setInterval(async () => { if (!isHost || !screenStream) return; for (const c of stageCalls.values()) { const pc = c.peerConnection; if (!pc || pc.connectionState !== 'connected') continue; const s = pc.getSenders().find(x => x.track && x.track.kind === 'video'); if (!s) continue; let lim = 'none', loss = 0; try { (await s.getStats()).forEach(r => { if (r.type === 'outbound-rtp' && r.qualityLimitationReason) lim = r.qualityLimitationReason; if (r.type === 'remote-inbound-rtp' && r.kind === 'video') loss = r.fractionLost || 0; }); } catch (e) { continue; } const sc = c._sc || 1; if ((lim === 'bandwidth' || lim === 'cpu' || loss > .05) && sc < 3) { c._sc = Math.min(3, sc * 1.33); c._ok = 0; tuneSenders(c, 'stage'); } else if (lim === 'none' && loss < .01 && sc > 1 && (c._ok = (c._ok || 0) + 1) >= 5) { c._sc = Math.max(1, sc / 1.33); c._ok = 0; tuneSenders(c, 'stage'); } } }, 2000);
 function replaceSenderTrack(call, kind, track) {
   const pc = call && call.peerConnection; if (!pc) return;
   const s = pc.getSenders().find(x => (x.track && x.track.kind === kind) || (!x.track && x._kind === kind)) || pc.getTransceivers().map(t => t.sender).find(x => x.track && x.track.kind === kind);
@@ -7206,11 +7209,12 @@ window.MesaBridge = {
   toHost: m => { if (hostConn && hostConn.open) { try { hostConn.send({t: 'x', m}); } catch (e) {} } },
   toast: t => toast(t), sys: t => { if (isHost) addChat({k: 'sys', text: t}, true); },
   audio: () => { try { audioInit(); } catch (e) {} return ctx ? {ctx, music: musicBus, sfx: sfxBus} : null; },
+  docsReload: () => docLoadLib().then(() => { try { renderSide(); } catch (e) {} }), docGive: id => { try { docGiveMenu(id); } catch (e) {} },
   refresh: () => { try { renderControls(); } catch (e) {} }, camp: () => (campCur ? {name: campCur.name, code: campCur.code} : null), onHost: null, onPlayer: null
 };
 })();
 </script>
 <script src="jogos.js?v=21.1"></script>
-<script src="sessao01.js?v=1"></script>
+<script src="sessao01.js?v=2"></script>
 </body>
 </html>

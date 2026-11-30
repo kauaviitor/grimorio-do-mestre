@@ -41,28 +41,29 @@ h2c: {n: 'Foto 3', imgs: [['foto_caixao.jpg', 'foto 3']]},
 h3: {n: 'O bilhete', html: `<div class="s1-bil">Isso não foi cachorro.</div>`},
 h4: {n: 'Zé e Arnaldo, 1987', imgs: [['foto_ze_arnaldo_1987.jpg', 'Quixadá, 1987']]},
 h5: {n: 'Fiado da paróquia', html: `<div class="s1-memo s1-fiado"><h1>BODEGA DO LINDOMAR · FIADO</h1><p><b>PARÓQUIA</b> (o padre pegou)</p><p>14/12 — 9 potes de barro c/ tampa ...... R$ 45,00<br>14/12 — 10 kg de sal grosso .......... R$ 18,00<br>14/12 — 9 velas vermelhas grossas ... R$ 63,00<br>14/12 — cera ......................... R$ 8,00</p><p><b>TOTAL ............................. R$ 134,00</b></p></div>`},
-h6: {n: 'Caderno do Augusto', html: `<div class="s1-cad"><p>Setembro — Quinzinho trouxe um livro estranho. Disse que encontrou na Furna. Pai não quis me mostrar.</p><p>Outubro — Discutimos de novo. Ele fala de misericórdia como se fosse uma coisa completamente diferente.</p><p>Novembro — Vi o Quinzinho subindo pra pedra de madrugada. O que ele procura lá?</p><p>Dezembro — Toinho disse que precisava conversar comigo depois da missa.</p><p>2 de janeiro — Vou falar com Seu Zé depois da caçada. Gosto do Quinzinho, mas tem alguma coisa errada.</p></div>`}
+h6: {n: 'Caderno do Augusto', html: `<div class="s1-cad"><p>Setembro — Quinzinho trouxe um livro estranho. Disse que encontrou na Furna. Pai não quis me mostrar.</p><p>Outubro — Discutimos de novo. Ele fala de misericórdia como se fosse uma coisa completamente diferente.</p><p>Novembro — Vi o Quinzinho subindo pra pedra de madrugada. O que ele procura lá?</p><p>Dezembro — Toinho disse que precisava conversar comigo depois da missa.</p><p>2 de janeiro — Vou falar com Seu Zé depois da caçada. Gosto do Quinzinho, mas tem alguma coisa errada.</p></div>`},
+l1: {n: 'Laudo · Toinho', laudo: 'toinho'}, l2: {n: 'Laudo · Dorinha', laudo: 'dorinha'}, l3: {n: 'Laudo · Joana', laudo: 'joana'}, l4: {n: 'Laudo · Augusto', laudo: 'augusto'}
 };
 const PISTAS = ['Marca no pulso diferente das outras lesões (cena 01)', 'Elemento Sangue nas lesões (Ocultismo 20)', 'O fotógrafo esteve perto do corpo, no preparo do velório', 'Fiado: 9 potes, sal grosso, 9 velas vermelhas (bodega)', 'Dois padrões de morte + algo feito depois em alguns corpos (Socorro)', 'O padre pede um momento sozinho com os corpos (Socorro)', 'Cova do Toinho mexida de dentro pra fora; rastros pra Furna', 'A criatura depende de figura materna pra entrar (Iracema)', 'Dorinha deixou a criatura entrar; porta sem arrombamento', 'Caderno do Augusto, escondido no violão', 'Augusto desconfiava do Quinzinho (Seu Zé)', 'Toinho não bebia'];
 const SCENES = [['ab', '00', 'Recife, 03:30'], ['c1', '01', 'O envelope pardo'], ['c2', '02', 'Um velho conhecido'], ['c3', '03', 'A estrada'], ['c4', '04', 'A bodega de Lindomar'], ['c5', '05', 'Seu Zé e Duke'], ['c6', '06', 'Café com o diabo'], ['inv', 'IV', 'Investigação livre'], ['c7', '07', 'A chegada de Rebecca'], ['c8', '08', 'A cadeira vazia'], ['c9', '09', 'Antes da madrugada'], ['c10', '10', 'Mãe?']];
 const CARDS = {ab: ['Recife', '03:30', 'Seu último dia no Brasil.'], c1: ['Fortaleza, Ceará', '06:00', 'Quinta-feira, 4 de janeiro de 2018'], c2: ['Escritório do Arnaldo', '', 'Quarta-feira, 3 de janeiro de 2018'], c3: ['Quixadá', '08:40', 'Rodoviária'], c4: ['São João dos Queiroz', '12:30', ''], c5: ['Parte alta', '13:30', 'Casa de José Firmino'], c6: ['Casa do Seu Zé', '14:30', ''], inv: ['São João dos Queiroz', '15:00', ''], c7: ['São João dos Queiroz', '17:00', ''], c8: ['Casa paroquial', '19:00', 'O jantar'], c9: ['São João dos Queiroz', '21:00', ''], c10: ['Sexta-feira, 5 de janeiro', '02:47', '']};
 const CLOCK = {ab: ['Recife', '03:30'], c1: ['Qui 04/01/2018', '06:00'], c2: ['Qua 03/01/2018', '16:00'], c3: ['Qui 04/01/2018', '09:10'], c4: ['Qui 04/01/2018', '12:30'], c5: ['Qui 04/01/2018', '13:30'], c6: ['Qui 04/01/2018', '14:30'], inv: ['Qui 04/01/2018', '15:00'], c7: ['Qui 04/01/2018', '17:00'], c8: ['Qui 04/01/2018', '19:00'], c9: ['Qui 04/01/2018', '21:00'], c10: ['Sex 05/01/2018', '02:47']};
-const SLOTS = [['ligacao', 'Áudio da ligação', 'Toca se atenderem a ligação das 03:33.'], ['voz1', 'Mensagem de voz', 'Chega depois da ligação.'], ['video1', 'Vídeo (0:47)', 'Aparece dentro do celular dos jogadores.'], ['voz2', 'Mensagem de voz em grego', ''], ['mae', 'Voz "Mãe?"', 'Criança dizendo "Mãe?". Toca na esquerda e depois na direita.'], ['choro', 'Choro de criança', 'Cena 05, cena 10 e porta.'], ['cachorros', 'Cachorros latindo e uivando', 'Sem arquivo, a Mesa faz o som.'], ['musica', 'Música de abertura / fim', '']];
+const SLOTS = [['ligacao', 'Áudio da ligação', 'Toca se atenderem a ligação das 03:33.'], ['voz1', 'Mensagem de voz', 'Chega depois da ligação.'], ['video1', 'Vídeo (0:47)', 'Aparece dentro do celular dos jogadores.'], ['voz2', 'Mensagem de voz em grego', ''], ['mae', 'Voz "Mãe?"', 'Criança dizendo "Mãe?". Toca na esquerda e depois na direita.'], ['choro', 'Choro de criança', 'Cena 05, cena 10 e porta.'], ['cachorros', 'Cachorros latindo e uivando', 'Sem arquivo, a Mesa faz o som.'], ['musica', 'Música livre', 'Toca no botão "Minha música".'], ...SCENES.map(x => ['trilha_' + x[0], 'Música da cena ' + x[1] + ' · ' + x[2], 'Opcional. Se tiver, toca sozinha no lugar da trilha da Mesa.'])];
 const AMBS = [['quarto', 'Quarto 03h'], ['vent', 'Ventilador'], ['estrada', 'Estrada'], ['sertao', 'Sertão (dia)'], ['noite', 'Noite / grilos'], ['jantar', 'Jantar'], ['tensao', 'Tensão'], ['madru', 'Madrugada']];
-const MUS = [['pedra', 'Pedra do Cruzeiro', 'drone grave e sino de igreja ao longe'], ['sanfona', 'Sanfona da Seca', 'sanfona fantasma, zabumba e triângulo'], ['cantiga', 'Cantiga dos Inocentes', 'caixinha de música de criança'], ['vigilia', 'Vigília', 'pulso baixo e vidro, pra noite'], ['quebrada', 'Caixinha Quebrada', 'a cantiga desafinando, pro fim']];
+const MUS = [['calma', 'Calma do Sertão', 'pad suave, pra conversa'], ['alvorada', 'Alvorada', 'manhã, viagem, estrada'], ['lamento', 'Lamento da Sanfona', 'sanfona lenta, sem percussão'], ['cantiga', 'Cantiga dos Inocentes', 'caixinha de música, baixinho'], ['pedra', 'Pedra do Cruzeiro', 'sino ao longe, mistério leve'], ['vigilia', 'Vigília', 'noite, quase silêncio'], ['quebrada', 'Caixinha Quebrada', 'o fim']];
 const TRK = {
-ab: [{t: 's', id: 'pedra', n: 'Pedra do Cruzeiro', u: 'fundo da madrugada'}, {t: 'r', n: 'Hand Covers Bruise', a: 'Trent Reznor & Atticus Ross', u: 'tensão antes da ligação'}, {t: 'r', n: 'Da Lama ao Caos', a: 'Chico Science & Nação Zumbi', u: 'cor de Recife (opcional)'}],
-c1: [{t: 'r', n: 'A Palo Seco', a: 'Belchior', u: 'rádio do hotel, baixinho'}, {t: 'r', n: 'Como Nossos Pais', a: 'Belchior', u: 'saguão do hotel'}, {t: 's', id: 'pedra', n: 'Pedra do Cruzeiro', u: 'quando Marcelo abre as fotos'}],
-c2: [{t: 'r', n: 'Asa Branca', a: 'Luiz Gonzaga', u: 'rádio velho no escritório'}, {t: 'r', n: 'A Volta da Asa Branca', a: 'Luiz Gonzaga', u: 'quando ela sai'}],
-c3: [{t: 's', id: 'sanfona', n: 'Sanfona da Seca', u: 'estrada de terra'}, {t: 'r', n: 'A Triste Partida', a: 'Luiz Gonzaga', u: 'passando pelo açude seco'}, {t: 'r', n: 'De Ushuaia a La Quiaca', a: 'Gustavo Santaolalla', u: 'viagem longa e calada'}],
-c4: [{t: 'r', n: 'Sebastiana', a: 'Jackson do Pandeiro', u: 'rádio da bodega'}, {t: 'r', n: 'Eu Só Quero um Xodó', a: 'Dominguinhos', u: 'rádio da bodega'}, {t: 's', id: 'sanfona', n: 'Sanfona da Seca', u: 'saindo da bodega'}],
-c5: [{t: 'r', n: 'Do Romance ao Galope Nordestino', a: 'Quinteto Armorial', u: 'alpendre do Zé'}, {t: 's', id: 'cantiga', n: 'Cantiga dos Inocentes', u: 'quando falar da criança'}, {t: 'r', n: 'Bridge of Death', a: 'Hildur Guðnadóttir', u: 'flashback do ataque'}],
-c6: [{t: 'r', n: 'Love (Under the Skin)', a: 'Mica Levi', u: 'quando o Quinzinho chega'}, {t: 'r', n: 'The Alien', a: 'Ben Salisbury & Geoff Barrow', u: 'conversa estranha'}, {t: 's', id: 'pedra', n: 'Pedra do Cruzeiro', u: 'fundo da visita'}],
-inv: [{t: 's', id: 'pedra', n: 'Pedra do Cruzeiro', u: 'cemitério / Furna'}, {t: 'r', n: 'Heptapod B', a: 'Jóhann Jóhannsson', u: 'investigando'}, {t: 'r', n: 'The Witch (trilha)', a: 'Mark Korven', u: 'porta azul / cova do Toinho'}, {t: 's', id: 'cantiga', n: 'Cantiga dos Inocentes', u: 'casa da Dorinha'}],
-c7: [{t: 'r', n: 'Lamento Sertanejo', a: 'Dominguinhos e Gilberto Gil', u: 'pôr do sol, Rebecca chegando'}, {t: 's', id: 'sanfona', n: 'Sanfona da Seca', u: 'fim de tarde'}],
-c8: [{t: 'r', n: 'Assum Preto', a: 'Luiz Gonzaga', u: 'rádio da cozinha, bem baixo'}, {t: 's', id: 'cantiga', n: 'Cantiga dos Inocentes', u: 'quando o prato some'}],
-c9: [{t: 's', id: 'vigilia', n: 'Vigília', u: 'noite, agentes conversando'}, {t: 'r', n: 'Vichnaya Pamyat', a: 'Hildur Guðnadóttir', u: 'vila adormecendo'}, {t: 'r', n: 'Hereditary (trilha)', a: 'Colin Stetson', u: 'vigília'}],
-c10: [{t: 'x', n: 'SILÊNCIO', u: 'a cena pede: desligue a música'}, {t: 'r', n: 'Threnody to the Victims of Hiroshima', a: 'Krzysztof Penderecki', u: 'só no clímax, se quiser'}, {t: 's', id: 'quebrada', n: 'Caixinha Quebrada', u: 'encerramento'}]
+ab: [{t: 's', id: 'calma', n: 'Calma do Sertão', u: 'título e madrugada'}, {t: 'r', n: 'On the Nature of Daylight', a: 'Max Richter', u: 'antes da ligação'}],
+c1: [{t: 's', id: 'alvorada', n: 'Alvorada', u: 'hotel de manhã'}, {t: 'r', n: 'A Palo Seco', a: 'Belchior', u: 'rádio do hotel, baixinho'}],
+c2: [{t: 's', id: 'calma', n: 'Calma do Sertão', u: 'escritório'}, {t: 'r', n: 'Asa Branca (instrumental)', a: 'Luiz Gonzaga', u: 'rádio velho'}],
+c3: [{t: 's', id: 'alvorada', n: 'Alvorada', u: 'estrada'}, {t: 'r', n: 'De Ushuaia a La Quiaca', a: 'Gustavo Santaolalla', u: 'viagem calada'}],
+c4: [{t: 's', id: 'lamento', n: 'Lamento da Sanfona', u: 'chegada na vila'}, {t: 'r', n: 'Eu Só Quero um Xodó', a: 'Dominguinhos', u: 'rádio da bodega'}],
+c5: [{t: 's', id: 'calma', n: 'Calma do Sertão', u: 'alpendre do Zé'}, {t: 'r', n: 'Do Romance ao Galope Nordestino', a: 'Quinteto Armorial', u: 'conversa com o Zé'}],
+c6: [{t: 's', id: 'pedra', n: 'Pedra do Cruzeiro', u: 'a visita do padre'}, {t: 'r', n: 'Vichnaya Pamyat', a: 'Hildur Guðnadóttir', u: 'bem baixo'}],
+inv: [{t: 's', id: 'pedra', n: 'Pedra do Cruzeiro', u: 'investigando'}, {t: 's', id: 'cantiga', n: 'Cantiga dos Inocentes', u: 'casa da Dorinha'}, {t: 'r', n: 'Heptapod B', a: 'Jóhann Jóhannsson', u: 'cemitério'}],
+c7: [{t: 's', id: 'lamento', n: 'Lamento da Sanfona', u: 'fim de tarde'}, {t: 'r', n: 'Lamento Sertanejo', a: 'Dominguinhos e Gilberto Gil', u: 'Rebecca chegando'}],
+c8: [{t: 's', id: 'cantiga', n: 'Cantiga dos Inocentes', u: 'o jantar'}, {t: 'r', n: 'Assum Preto', a: 'Luiz Gonzaga', u: 'rádio da cozinha'}],
+c9: [{t: 's', id: 'vigilia', n: 'Vigília', u: 'noite'}],
+c10: [{t: 'x', n: 'SILÊNCIO', u: 'a cena pede'}, {t: 's', id: 'quebrada', n: 'Caixinha Quebrada', u: 'encerramento'}]
 };
 
 const CSS = `
@@ -321,6 +322,28 @@ const CSS = `
 #s01P .slot b{font-size:12.5px}#s01P .slot small{display:block;color:var(--mut,#8e8b93);font-size:11px}
 #s01P .slot .fn{font-size:11.5px;color:#9fd59a;margin-top:3px}#s01P .slot .fn.no{color:#a77}
 #s01P .slot label.bt{cursor:pointer}
+#s01P .au-top{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+#s01P .au-top b{font:400 30px/1 "Bebas Neue",Inter;color:var(--red2,#ff3b3b)}
+#s01P .au-top span{flex:1;font:400 20px/1 "Bebas Neue",Inter;letter-spacing:1px}
+#s01P .au-top small{color:var(--mut,#8e8b93);font-size:11px}
+#s01P .au-pr{height:4px;background:var(--p3,#202026);border-radius:3px;overflow:hidden;margin-bottom:12px}
+#s01P .au-pr i{display:block;height:100%;background:var(--red,#c3161f);transition:width .4s}
+#s01P .au-nx{border:1px solid var(--line,#27272e);border-left:4px solid var(--red,#c3161f);border-radius:12px;padding:12px 14px;background:linear-gradient(90deg,#26090c,var(--p2,#18181c));margin-bottom:8px}
+#s01P .au-nx small{font:800 10px Inter;letter-spacing:2px;color:var(--red2,#ff3b3b)}
+#s01P .au-nx b{display:block;font-size:18px;margin-top:3px}
+#s01P .au-nx p{margin:6px 0 0;font:italic 14px/1.45 Georgia,serif;color:#cfc8bd}
+#s01P .au-go{width:100%;padding:16px;border-radius:12px;background:var(--red,#c3161f);border:0;color:#fff;font:400 26px/1 "Bebas Neue",Inter;letter-spacing:3px;box-shadow:0 8px 30px rgba(195,22,31,.35);margin-bottom:10px;transition:transform .1s,box-shadow .2s}
+#s01P .au-go:hover{box-shadow:0 8px 40px rgba(195,22,31,.6)}
+#s01P .au-go:active{transform:scale(.98)}
+#s01P .au-go kbd{font:600 10px Inter;vertical-align:middle;margin-left:6px;background:#0005;border-color:#0003;color:#fff}
+#s01P .au-ck{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink,#ecebe8)!important;margin-right:10px}
+#s01P .au-list{display:flex;flex-direction:column;gap:2px}
+#s01P .au-h{font:400 16px "Bebas Neue",Inter;letter-spacing:1px;color:var(--red2,#ff3b3b);margin:10px 0 3px}
+#s01P .au-it{text-align:left;padding:6px 9px;border-radius:8px;background:var(--p2,#18181c);border:1px solid transparent;font-size:12.5px}
+#s01P .au-it:hover{border-color:var(--line,#27272e)}
+#s01P .au-it.dn{opacity:.4}
+#s01P .au-it.nx{border-color:var(--red,#c3161f);background:#2a0a0d;font-weight:700}
+#s01v .s1-laudo{max-height:86vh;max-width:90vw;box-shadow:0 26px 60px rgba(0,0,0,.8);transform:rotate(-.6deg);animation:s1drop .9s both}
 #s01P kbd{background:#2a2521;border:1px solid #443a33;border-radius:4px;padding:0 4px;font-size:10.5px}
 `;
 function ensureCSS() { if ($('#s01css')) return; const s = document.createElement('style'); s.id = 's01css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -417,6 +440,7 @@ if (s.flash) { scr.classList.remove('lit'); void scr.offsetWidth; scr.classList.
 }
 function hand(k) {
 const h = HANDS[k]; if (!h) return; const box = $('.s1hw .in', V);
+if (h.laudo) { box.classList.remove('many'); fontsReady().then(() => { box.innerHTML = '<img class="s1-laudo" alt="" src="' + laudoImg(LAUDOS[h.laudo]).toDataURL('image/jpeg', .9) + '">'; }); only(['hw']); return; }
 box.classList.toggle('many', !!(h.imgs && h.imgs.length > 1));
 box.innerHTML = h.html || h.imgs.map((m, i) => `<div class="pol" style="transform:rotate(${[-2.5, 1.8, -1][i % 3]}deg)"><img src="${IMG + m[0]}" alt=""><div class="cp">${esc(m[1])}</div></div>`).join('');
 $$('.pol', box).forEach(p => p.onclick = () => { const b = p.classList.toggle('big'); $$('.pol', box).forEach(q => { if (q !== p) q.style.display = b ? 'none' : ''; }); box.classList.toggle('many', !b && h.imgs.length > 1); });
@@ -570,7 +594,7 @@ if (!AC) {
 let a = null; try { a = b && b.audio && b.audio(); } catch (e) {}
 if (a && a.ctx) { AC = a.ctx; MUSB = AC.createGain(); MUSB.connect(a.music || a.sfx); FXB = AC.createGain(); FXB.connect(a.sfx || a.music); }
 else { own = true; AC = new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createGain(); o.gain.value = .9; o.connect(AC.destination); MUSB = AC.createGain(); MUSB.connect(o); FXB = AC.createGain(); FXB.connect(o); }
-AMBB = AC.createGain(); AMBB.connect(MUSB);
+AMBB = AC.createGain(); AMBB.gain.value = .65; AMBB.connect(MUSB);
 }
 if (AC.state === 'suspended') AC.resume();
 return AC;
@@ -612,16 +636,18 @@ function stopMus(fade = 3) { if (!curMus) return; const m = curMus; curMus = nul
 function mbox(g, m, t, {det = 0, v = .12, d = 2.2, pan = 0} = {}) { const f = mtof(m) * (1 + det); env(g, {f, t, a: .003, d, g: v, pan}); env(g, {f: f * 4.01, t, a: .002, d: d * .3, g: v * .25, pan}); env(g, {f: f * 2, t, a: .002, d: d * .5, g: v * .2, pan}); }
 function reed(g, m, t, dur, v = .05) { const now = AC.currentTime + t; const out = AC.createGain(); out.gain.setValueAtTime(0, now); out.gain.linearRampToValueAtTime(v, now + .25); out.gain.setValueAtTime(v, now + dur - .3); out.gain.linearRampToValueAtTime(0, now + dur); const f = AC.createBiquadFilter(); f.frequency.value = 1600; f.Q.value = 1.5; f.connect(out); out.connect(g); [0, .004, -.003].forEach((d, i) => { const o = AC.createOscillator(); o.type = i ? 'sawtooth' : 'square'; o.frequency.value = mtof(m) * (1 + d); const vi = AC.createOscillator(); vi.frequency.value = 5; const vg = AC.createGain(); vg.gain.value = mtof(m) * .004; vi.connect(vg); vg.connect(o.frequency); o.connect(f); o.start(now); vi.start(now); o.stop(now + dur + .05); vi.stop(now + dur + .05); }); }
 function bell(g, m, t, pan) { [1, 2.76, 5.4, 8.93].forEach((r, i) => env(g, {f: mtof(m) * r, t, a: .004, d: 7 / (i + 1), g: .08 / (i + 1), pan})); }
+function pad(g, ms, t, dur, v = .03) { const now = AC.currentTime + t; const out = AC.createGain(); out.gain.setValueAtTime(0, now); out.gain.linearRampToValueAtTime(v, now + Math.min(2.5, dur * .4)); out.gain.setValueAtTime(v, now + dur * .7); out.gain.linearRampToValueAtTime(0, now + dur + 2); const f = AC.createBiquadFilter(); f.frequency.value = 900; f.Q.value = .5; f.connect(out); out.connect(g); ms.forEach((m, j) => [0, .003].forEach((d, i) => { const o = AC.createOscillator(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = mtof(m) * (1 + d); const p = AC.createStereoPanner(); p.pan.value = (j - ms.length / 2) * .25; o.connect(p); p.connect(f); o.start(now); o.stop(now + dur + 2.2); })); }
 function music(id) {
-ac(); stopMus(2); const g = AC.createGain(); g.gain.value = 0; g.connect(MUSB); const M = {id, g, nodes: [], tm: null}; let step = 0;
+ac(); stopFileMus(1); stopMus(2); const g = AC.createGain(); g.gain.value = 0; g.connect(MUSB); const M = {id, g, nodes: [], tm: null}; let step = 0;
 const loop = (fn, ms) => { fn(step++); M.tm = setInterval(() => fn(step++), ms); };
-if (id === 'cantiga' || id === 'quebrada') { const mel = [[76, 1], [81, 1], [84, 2], [83, 1], [81, 1], [76, 2], [77, 1], [76, 1], [74, 2], [72, 1], [71, 1], [69, 2], [72, 1], [74, 1], [76, 1.5], [74, .5], [72, 1], [71, 1], [69, 4]]; const br = id === 'quebrada', sc = br ? .95 : .62;
-loop(k => { let t = 0; const dt = br ? Math.min(.08 * k, .6) : 0; mel.forEach(([m, l], i) => { if (br && Math.random() < .12 + k * .05) { t += l; return; } mbox(g, m - (br && k % 3 === 2 ? 1 : 0), t * sc * (1 + dt), {det: br ? (Math.random() - .5) * .03 * (k + 1) : (Math.random() - .5) * .004, v: .1, pan: Math.sin(i) * .3}); t += l; }); [45, 52, 57].forEach((m, i) => mbox(g, m, i * 3 * sc, {v: .05, d: 3})); }, 24 * sc * 1000 * (br ? 1.25 : 1)); }
-if (id === 'sanfona') { const ch = [[57, 60, 64], [55, 59, 62], [53, 57, 60], [52, 56, 59]], b = 60 / 72; const mel = [[69, 1], [72, .5], [71, .5], [69, 1], [67, 1], [69, 2], [null, 2], [64, 1], [67, 1], [69, 1.5], [67, .5], [66, 1], [64, 3]];
-loop(k => { ch.forEach((c, i) => { const t = i * 4 * b; c.forEach(m => reed(g, m, t, 4 * b, .022)); reed(g, c[0] - 12, t, 4 * b, .03); for (let bt = 0; bt < 4; bt++) { const tt = t + bt * b; env(g, {f: 70, f2: 45, t: tt, a: .003, d: .25, g: bt % 2 ? .25 : .45}); if (bt % 2 === 0) env(g, {f: 68, f2: 44, t: tt + b * 1.5, a: .003, d: .2, g: .3}); [0, .5].forEach(o => env(g, {f: 4200, t: tt + b * o + b * .5, a: .001, d: .12, g: .025, pan: .4})); } }); if (k % 2 === 1) { let t = 0; mel.forEach(([m, l]) => { if (m) reed(g, m + 12, t, l * b * .95, .025); t += l * b; }); } }, 16 * b * 1000); }
-if (id === 'pedra') { M.nodes.push(osc('sine', 49, g, .12), osc('sine', 73.5, g, .05), osc('sine', 49.3, g, .08)); const n = noise('brown', g, {f: 300, g: .1}); M.nodes.push(n, lfo(n._g.gain, .04, .08)); loop(k => bell(g, [57, 55, 57, 52][k % 4], 0, (Math.random() - .5) * .8), 9000); }
-if (id === 'vigilia') { M.nodes.push(osc('sine', 55, g, .07)); const b = .3; loop(k => { for (let i = 0; i < 16; i++) env(g, {type: 'square', f: mtof([45, 45, 48, 45][Math.floor(i / 4)]), t: i * b, a: .005, d: .2, g: i % 4 ? .025 : .05, filt: 500}); if (k % 2 === 0) [88, 95, 91].forEach((m, i) => env(g, {f: mtof(m), t: i * 1.6 + Math.random(), a: 1.2, d: 2.5, g: .018, pan: Math.random() - .5})); }, 16 * b * 1000); }
-g.gain.linearRampToValueAtTime(1, AC.currentTime + 3); curMus = M; markMus(); log('Música: ' + MUS.find(x => x[0] === id)[1]);
+if (id === 'calma') { const ch = [[57, 64, 67, 71], [53, 60, 64, 69], [48, 55, 64, 67], [55, 62, 66, 71]]; loop(k => { ch.forEach((c, i) => pad(g, c, i * 8, 8, .022)); if (k % 2) [76, 74, 72].forEach((m, i) => mbox(g, m, 6 + i * 9, {v: .035, d: 4})); }, 32000); }
+if (id === 'alvorada') { const ch = [[50, 57, 62, 66], [48, 55, 62, 64], [43, 50, 59, 62], [45, 52, 61, 64]]; loop(() => { ch.forEach((c, i) => { pad(g, c, i * 7, 7, .02); [0, 1.5, 3, 4.5].forEach((o, j) => mbox(g, c[(j + 1) % 4] + 12, i * 7 + o + Math.random() * .1, {v: .028, d: 2.5, pan: (j - 1.5) * .3})); }); }, 28000); }
+if (id === 'lamento' || id === 'sanfona') { const ch = [[57, 60, 64], [55, 59, 62], [53, 57, 60], [52, 56, 59]], b = 60 / 56; const mel = [[69, 2], [72, 1], [71, 1], [69, 2], [67, 2], [69, 4], [null, 2], [64, 2], [67, 2], [69, 3], [67, 1], [64, 6]]; loop(k => { ch.forEach((c, i) => { const t = i * 4 * b; c.forEach(m => reed(g, m, t, 4 * b, .012)); reed(g, c[0] - 12, t, 4 * b, .016); }); if (k % 2 === 1) { let t = 0; mel.forEach(([m, l]) => { if (m) reed(g, m + 12, t, l * b * .95, .014); t += l * b; }); } }, 16 * b * 1000); }
+if (id === 'cantiga' || id === 'quebrada') { const mel = [[76, 1], [81, 1], [84, 2], [83, 1], [81, 1], [76, 2], [77, 1], [76, 1], [74, 2], [72, 1], [71, 1], [69, 2], [72, 1], [74, 1], [76, 1.5], [74, .5], [72, 1], [71, 1], [69, 4]]; const br = id === 'quebrada', sc = br ? 1.05 : .85;
+loop(k => { let t = 0; const dt = br ? Math.min(.08 * k, .6) : 0; mel.forEach(([m, l], i) => { if (br && Math.random() < .12 + k * .05) { t += l; return; } mbox(g, m - (br && k % 3 === 2 ? 1 : 0), t * sc * (1 + dt), {det: br ? (Math.random() - .5) * .03 * (k + 1) : (Math.random() - .5) * .004, v: .065, d: 2.6, pan: Math.sin(i) * .3}); t += l; }); [45, 52, 57].forEach((m, i) => mbox(g, m, i * 3 * sc, {v: .035, d: 3})); }, 24 * sc * 1000 * (br ? 1.25 : 1.15)); }
+if (id === 'pedra') { M.nodes.push(osc('sine', 49, g, .06), osc('sine', 73.5, g, .025), osc('sine', 49.3, g, .04)); const n = noise('brown', g, {f: 250, g: .05}); M.nodes.push(n, lfo(n._g.gain, .04, .04)); loop(k => { bell(g, [57, 55, 57, 52][k % 4], 0, (Math.random() - .5) * .8); pad(g, [45, 52, 57], 1, 9, .012); }, 11000); }
+if (id === 'vigilia') { M.nodes.push(osc('sine', 55, g, .04)); loop(() => { pad(g, [45, 52, 60], 0, 10, .014); [88, 95, 91].forEach((m, i) => env(g, {f: mtof(m), t: 2 + i * 2.2 + Math.random(), a: 1.4, d: 3, g: .012, pan: Math.random() - .5})); }, 12000); }
+g.gain.linearRampToValueAtTime(.8, AC.currentTime + 4); curMus = M; markMus(); log('Música: ' + ((MUS.find(x => x[0] === id) || [])[1] || id));
 }
 function markMus() { $$('#s01P [data-mu]').forEach(b => b.classList.toggle('on', !!curMus && b.dataset.mu === curMus.id)); }
 let ringT = null, vibN = null, beatT = null;
@@ -659,7 +685,7 @@ stopSlot(k); const el = new Audio(URL.createObjectURL(f.blob)); const src = AC.c
 el.ontimeupdate = () => onProg && onProg(el.currentTime / (el.duration || 1)); el.onended = () => { delete playing[k]; onEnd && onEnd(); }; return el;
 }
 function stopSlot(k) { if (playing[k]) { playing[k].pause(); delete playing[k]; } }
-function stopAll() { ac(); stopAmb(1); stopMus(1); S.stopRing(); S.heart(false); Object.keys(playing).forEach(stopSlot); log('Sons da sessão parados.'); }
+function stopAll() { ac(); stopFileMus(1); stopAmb(1); stopMus(1); S.stopRing(); S.heart(false); Object.keys(playing).forEach(stopSlot); log('Sons da sessão parados.'); }
 
 let CK = {show: false, pr: false, d: 'Qui 04/01/2018', h: '06:00'};
 function sendClock() { cmd('clock', CK); const a = $('#s1ckD'), b = $('#s1ckH'); if (a) { a.value = CK.d; b.value = CK.h; } const s = $('#s1ckShow'), p = $('#s1ckPr'); if (s) { s.classList.toggle('on', CK.show); p.classList.toggle('on', CK.pr); } }
@@ -741,19 +767,203 @@ c3: [A('🎬 Cartão Quixadá', () => { sceneClock('c3'); cardSend(...CARDS.c3);
 c4: [A('🎬 Cartão São João 12:30', () => { sceneClock('c4'); cardSend(...CARDS.c4); }, 1), A('Som: sertão', () => amb('sertao')), A('📶 Sinal fraco', () => { Ph.signal = 1; pushPh(); }), A('🗺 Bodega', () => mapS('bodega')), A('Lindomar', () => npcS('lindomar')), A('Gilberto', () => npcS('gilberto')), A('📄 Fiado', () => handS('h5'))],
 c5: [A('🎬 Cartão Parte alta', () => { sceneClock('c5'); cardSend(...CARDS.c5); }, 1), A('🗺 Casa do Zé', () => mapS('ze')), A('Seu Zé', () => npcS('ze')), A('Duke', () => npcS('duke')), A('FLASHBACK: a criança', () => { amb('tensao'); cmd('carente', {a: 'show'}); playSlot('choro'); }), A('…ela CRESCE', () => { cmd('carente', {a: 'grow'}); S.sting(); setTimeout(() => cmd('fx', {k: 'shake'}), 2600); }, 1), A('Fim do flashback', () => { cmd('black'); stopSlot('choro'); amb('sertao'); })],
 c6: [A('🎬 Cartão 14:30', () => { sceneClock('c6'); cardSend(...CARDS.c6); }, 1), A('Padre Frederico', () => npcS('fred')), A('Quinzinho', () => npcS('quinzinho'))],
-inv: [A('🎬 Cartão 15:00', () => { sceneClock('inv'); cardSend(...CARDS.inv); }, 1), A('🗺 Mapa', () => mapS('')), A('Socorro', () => npcS('socorro')), A('Bento', () => npcS('bento')), A('Iracema', () => npcS('iracema')), A('Afonsa', () => npcS('afonsa')), A('🗺 Cemitério', () => mapS('slazaro')), A('🗺 Porta azul', () => mapS('iracema')), A('🗺 Dorinha', () => mapS('dorinha')), A('🗺 Paróquia', () => mapS('paroquial')), A('📓 Caderno Augusto', () => handS('h6'))],
+inv: [A('🎬 Cartão 15:00', () => { sceneClock('inv'); cardSend(...CARDS.inv); }, 1), A('🗺 Mapa', () => mapS('')), A('Socorro', () => npcS('socorro')), A('Bento', () => npcS('bento')), A('Iracema', () => npcS('iracema')), A('Afonsa', () => npcS('afonsa')), A('🗺 Cemitério', () => mapS('slazaro')), A('🗺 Porta azul', () => mapS('iracema')), A('🗺 Dorinha', () => mapS('dorinha')), A('🗺 Paróquia', () => mapS('paroquial')), A('📓 Caderno Augusto', () => handS('h6')), A('💬 Helena manda os laudos', () => helSendAll())],
 c7: [A('🎬 Cartão 17:00', () => { sceneClock('c7'); cardSend(...CARDS.c7); }, 1), A('📱 Celular da Rebecca', () => { Ph = Object.assign(Ph, {lang: 'pt', notifs: [], screen: 'lock', signal: 1, bat: 61, time: CK.h}); phShow(true); }), A('💬 Msg do Arnaldo', () => quickMsg(2)), A('Quinzinho', () => npcS('quinzinho')), A('⏱ Pressão ON', () => { CK.pr = true; CK.show = true; sendClock(); })],
 c8: [A('🎬 Cartão Jantar', () => { sceneClock('c8'); cardSend(...CARDS.c8); }, 1), A('Som: jantar', () => amb('jantar')), A('🍽 A mesa (prato a mais)', () => { cmd('jantar'); cmd('prato', {a: 'volta'}); }), A('Quinzinho recolhe o prato', () => cmd('prato', {a: 'fora'}), 1), A('Afonsa', () => npcS('afonsa')), A('Padre', () => npcS('fred'))],
 c9: [A('🎬 Cartão 21:00', () => { sceneClock('c9'); cardSend(...CARDS.c9); }, 1), A('Som: noite', () => amb('noite')), A('🔦 Vigília (lanterna)', () => { cmd('vig'); log('Lanterna: cada jogador mexe o mouse na própria tela.'); }), A('Lanterna sozinha', () => cmd('vigc', {a: 'sweep'})), A('Caio aparece', () => cmd('vigc', {a: 'caio'}), 1), A('Algo no açude', () => cmd('vigc', {a: 'algo'})), A('Lanterna falha', () => cmd('vigc', {a: 'off'})), A('Lanterna volta', () => cmd('vigc', {a: 'on'})), A('💬 Msg desconhecido', () => quickMsg(4))],
 c10: [A('🚪 Porta + batidas', () => { cmd('porta', {a: 'show'}); setTimeout(() => { S.knock(); cmd('porta', {a: 'knock'}); }, 1500); }), A('Bater de novo', () => { S.knock(); cmd('porta', {a: 'knock'}); }), A('"Mãe? Abre..."', () => { cmd('porta', {a: 'voz'}); playSlot('mae', {pan: -.5}); }), A('🎬 Fim do episódio', () => { stopAll(); cardSend('Fim do primeiro episódio', '', ''); }, 1)]
 };
 
-let PN = null, panOn = false, ROT = null, cur = ls('scene', 'ab'), tab = ls('tab', 'cena');
+let fileMus = null;
+function stopFileMus(fade = 2) { if (!fileMus) return; const m = fileMus; fileMus = null; try { const n = AC.currentTime; m.g.gain.cancelScheduledValues(n); m.g.gain.setValueAtTime(m.g.gain.value, n); m.g.gain.linearRampToValueAtTime(0, n + fade); } catch (e) {} setTimeout(() => { m.el.pause(); try { m.g.disconnect(); } catch (e) {} }, fade * 1000 + 200); }
+const AUTO = Object.assign({mus: true, amb: true}, ls('auto', {}));
+async function sceneMus(k, id) {
+ac(); if (!AUTO.mus) return;
+const f = await getSlot('trilha_' + k);
+if (f) { stopMus(2); stopFileMus(); const el = new Audio(URL.createObjectURL(f.blob)); el.loop = true; const src = AC.createMediaElementSource(el); const g = AC.createGain(); g.gain.value = 0; src.connect(g); g.connect(MUSB); el.play(); g.gain.linearRampToValueAtTime(1, AC.currentTime + 3); fileMus = {el, g}; log('Música da cena: ' + f.name); return; }
+stopFileMus(); if (id) { if (!curMus || curMus.id !== id) music(id); } else stopMus(3);
+}
+function enter(k, ambId, musId) { sceneClock(k); cardSend(...CARDS[k]); if (AUTO.amb) { if (ambId) amb(ambId); else stopAmb(); } sceneMus(k, musId); }
+const BT = (s, t, n, go) => ({s, t, n, go});
+const ABN = ['Narre: Recife, madrugada. O Eos sozinho no quarto.', 'O lugar e a hora aparecem letra por letra.', 'O celular surge no meio da tela.', 'Ele vibra e toca. O jogador pode atender ou recusar na própria tela.', 'Use se ele ignorar. Vira ligação perdida.', '', '', '', '', 'O e-mail abre no celular de todos.', 'Fim do prólogo.'];
+const BEATS = [
+BT('ab', 'Tela de título', 'Mostre enquanto todos chegam.', () => { cmd('tit'); sceneMus('ab', 'calma'); }),
+...AB.map((a, i) => BT('ab', a[0], ABN[i] || '', a[1])),
+BT('c1', 'Cena 01 · Fortaleza, 06:00', 'Hotel. O telefone vai tocar.', () => enter('c1', 'quarto', 'alvorada')),
+BT('c1', '☎ Telefone do hotel toca', 'Deixe tocar umas vezes.', () => S.fixo()),
+BT('c1', 'Atendem · Marcelo', 'O toque para e o Marcelo aparece.', () => { S.stopRing(); npcS('marcelo'); }),
+BT('c1', '📄 Relatório VERITATIS', '', () => handS('h1')),
+BT('c1', '📷 As três fotos', 'Cada jogador pode clicar pra ampliar.', () => handS('h2')),
+BT('c1', '✉ O bilhete', '"Isso não foi cachorro."', () => handS('h3')),
+BT('c1', 'Voltar pra mesa', 'Tira tudo da tela.', () => cmd('clear')),
+BT('c2', 'Cena 02 · Escritório do Arnaldo', 'Flashback da Rebecca.', () => enter('c2', 'vent', 'calma')),
+BT('c2', 'Arnaldo', '', () => npcS('arnaldo')),
+BT('c2', '📷 Foto de 1987', 'Zé e Arnaldo jovens.', () => handS('h4')),
+BT('c2', 'Voltar pra mesa', '', () => cmd('clear')),
+BT('c3', 'Cena 03 · Quixadá', 'Rodoviária e estrada de terra com o Damião.', () => enter('c3', 'estrada', 'alvorada')),
+BT('c3', 'Damião', '', () => npcS('damiao')),
+BT('c3', '🗺 O caminho', '', () => mapS('quixada')),
+BT('c3', '💬 Mensagem do Marcelo', '', () => { cmd('clear'); quickMsg(0); }),
+BT('c3', 'Guardar celular', '', () => phShow(false)),
+BT('c4', 'Cena 04 · São João dos Queiroz', 'Chegada. O sinal do celular cai.', () => { enter('c4', 'sertao', 'lamento'); Ph.signal = 1; pushPh(); }),
+BT('c4', '🗺 A bodega', '', () => mapS('bodega')),
+BT('c4', 'Lindomar', '', () => npcS('lindomar')),
+BT('c4', 'Gilberto', 'Marido da Dorinha.', () => npcS('gilberto')),
+BT('c4', '📄 Fiado da paróquia', 'Só se descobrirem.', () => handS('h5')),
+BT('c4', 'Voltar pra mesa', '', () => cmd('clear')),
+BT('c5', 'Cena 05 · Casa do Seu Zé', 'Parte alta. Duke na porta.', () => enter('c5', 'sertao', 'calma')),
+BT('c5', 'Duke', '', () => npcS('duke')),
+BT('c5', 'Seu Zé', '', () => npcS('ze')),
+BT('c5', 'Flashback: a criança na porta', 'Quando o Zé contar a noite do ataque.', () => { stopFileMus(); stopMus(2); if (AUTO.amb) amb('tensao'); cmd('carente', {a: 'show'}); playSlot('choro'); }),
+BT('c5', '…ela cresce', '', () => { cmd('carente', {a: 'grow'}); S.sting(); setTimeout(() => cmd('fx', {k: 'shake'}), 2600); }),
+BT('c5', 'Fim do flashback', 'Volta ao alpendre.', () => { cmd('clear'); stopSlot('choro'); if (AUTO.amb) amb('sertao'); sceneMus('c5', 'calma'); }),
+BT('c6', 'Cena 06 · 14:30, a visita', 'O padre e o Quinzinho chegam com bolo.', () => enter('c6', 'sertao', 'pedra')),
+BT('c6', 'Padre Frederico', '', () => npcS('fred')),
+BT('c6', 'Quinzinho', '', () => npcS('quinzinho')),
+BT('c6', 'Voltar pra mesa', '', () => cmd('clear')),
+BT('inv', 'Investigação livre · 15:00', 'Os jogadores escolhem. Use os extras abaixo.', () => { enter('inv', 'sertao', 'pedra'); setTimeout(() => mapS(''), 5500); }),
+BT('c7', 'Cena 07 · 17:00, Rebecca chega', 'O relógio de pressão começa.', () => { enter('c7', 'sertao', 'lamento'); setTimeout(() => { CK.pr = true; CK.show = true; sendClock(); }, 5000); }),
+BT('c7', '📱 Celular da Rebecca', '', () => { Ph = Object.assign(Ph, {lang: 'pt', notifs: [], screen: 'lock', signal: 1, bat: 61, time: CK.h}); phShow(true); }),
+BT('c7', '💬 Mensagem do Arnaldo', '', () => quickMsg(2)),
+BT('c7', 'Guardar celular', '', () => phShow(false)),
+BT('c8', 'Cena 08 · O jantar', 'Casa paroquial, 19:00.', () => enter('c8', 'jantar', 'cantiga')),
+BT('c8', '🍽 A mesa posta', 'Tem um prato a mais.', () => { cmd('jantar'); cmd('prato', {a: 'volta'}); }),
+BT('c8', 'Quinzinho recolhe o prato', 'Devagar. Ninguém comenta.', () => cmd('prato', {a: 'fora'})),
+BT('c8', 'Voltar pra mesa', '', () => cmd('clear')),
+BT('c9', 'Cena 09 · 21:00', 'A vila dorme.', () => enter('c9', 'noite', 'vigilia')),
+BT('c9', '🔦 Vigília com lanterna', 'Cada jogador mexe o mouse na própria tela.', () => cmd('vig')),
+BT('c9', 'Caio aparece', '', () => cmd('vigc', {a: 'caio'})),
+BT('c9', 'A lanterna falha', '', () => cmd('vigc', {a: 'off'})),
+BT('c9', 'A lanterna volta', 'O Caio sumiu.', () => { cmd('vigc', {a: 'limpa'}); cmd('vigc', {a: 'on'}); }),
+BT('c9', 'Voltar pra mesa', '', () => cmd('clear')),
+...MAE.map((m, i) => BT('c10', m[0], i === 0 ? 'Cena 10 · madrugada. Narre devagar.' : '', () => { stopFileMus(1); m[1](); })),
+BT('c10', '🚪 A porta e as batidas', '', () => { cmd('porta', {a: 'show'}); setTimeout(() => { S.knock(); cmd('porta', {a: 'knock'}); }, 1500); }),
+BT('c10', '"Mãe? Abre..."', 'Se alguém clicar em ABRIR, você recebe um aviso.', () => { cmd('porta', {a: 'voz'}); playSlot('mae', {pan: -.5}); }),
+BT('c10', '🎬 Fim do episódio', '', () => { stopAll(); setTimeout(() => { cardSend('Fim do primeiro episódio', '', ''); sceneMus('c10', 'quebrada'); }, 1200); })
+];
+let autoI = Math.min(ls('autoI', 0), BEATS.length);
+function autoGo(i) { const b = BEATS[i]; if (!b) return; ac(); try { b.go(); } catch (e) { console.error(e); } autoI = i + 1; lsSet('autoI', autoI); log('▶ ' + b.t); renderAuto(); }
+function renderAuto() {
+const pg = $('[data-pg="auto"]', PN); if (!pg) return;
+const nx = BEATS[autoI], pv = BEATS[autoI - 1], k = (nx || pv || BEATS[0]).s, sc = SCENES.find(s => s[0] === k);
+$$('[data-sc]', PN).forEach(b => b.classList.toggle('at', b.dataset.sc === k));
+let list = '', last = '';
+BEATS.forEach((b, i) => { if (b.s !== last) { last = b.s; const s = SCENES.find(x => x[0] === b.s); list += `<div class="au-h">${s[1]} · ${esc(s[2])}</div>`; } list += `<button class="au-it ${i < autoI ? 'dn' : ''} ${i === autoI ? 'nx' : ''}" data-aj="${i}">${esc(b.t)}</button>`; });
+pg.innerHTML = `<div class="au-top"><b>${sc[1]}</b><span>${esc(sc[2])}</span><small>${Math.min(autoI, BEATS.length)}/${BEATS.length}</small></div><div class="au-pr"><i style="width:${autoI / BEATS.length * 100}%"></i></div>
+${nx ? `<div class="au-nx"><small>PRÓXIMO</small><b>${esc(nx.t)}</b>${nx.n ? `<p>${esc(nx.n)}</p>` : ''}</div><button class="au-go" data-ag="${autoI}">▶ PRÓXIMO <kbd>Espaço</kbd></button>` : `<div class="au-nx"><b>Sessão encerrada 🎬</b><p>Bom jogo, mestre.</p></div>`}
+<div class="row au-row"><button class="bt" data-ab="1">◀ Voltar um</button><button class="bt" data-c="clear">✕ Limpar tela</button><button class="bt" data-x="stop">🔇 Silêncio</button></div>
+${pv ? `<div class="hint">Acabou de rodar: <b>${esc(pv.t)}</b></div>` : ''}
+<div class="row"><label class="au-ck"><input type="checkbox" data-au="mus" ${AUTO.mus ? 'checked' : ''}> Música automática</label><label class="au-ck"><input type="checkbox" data-au="amb" ${AUTO.amb ? 'checked' : ''}> Som ambiente automático</label></div>
+${(QA[k] || []).length ? `<h5>Extras desta cena</h5>` + QA[k].map((q, i) => `<button class="bt" data-q="${k}:${i}">${esc(q.l)}</button>`).join('') : ''}
+<h5>Trilha desta cena</h5>${trkHTML(k)}
+<h5>Roteiro da sessão <small style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--mut,#8e8b93)">clique pra pular até o passo</small></h5><div class="au-list">${list}</div>`;
+const it = $('.au-it.nx', pg); if (it) it.scrollIntoView({block: 'nearest'});
+}
+function autoBind() {
+PN.addEventListener('click', e => {
+const g = e.target.closest('[data-ag]'); if (g) { autoGo(+g.dataset.ag); return; }
+const j = e.target.closest('[data-aj]'); if (j) { autoI = +j.dataset.aj; lsSet('autoI', autoI); renderAuto(); return; }
+if (e.target.closest('[data-ab]')) { autoI = Math.max(0, autoI - 1); lsSet('autoI', autoI); renderAuto(); }
+});
+PN.addEventListener('change', e => { const a = e.target.closest('[data-au]'); if (a) { AUTO[a.dataset.au] = a.checked; lsSet('auto', AUTO); if (a.dataset.au === 'mus' && !a.checked) { stopMus(2); stopFileMus(); } if (a.dataset.au === 'amb' && !a.checked) stopAmb(); } });
+}
+const LAUDOS = {
+toinho: {nro: '1127/2017', vit: 'Antônio, "Toinho" · sacristão', data: '24/12/2017 · madrugada', loc: 'Igreja de São João dos Queiroz, base da torre', ach: ['Fratura da coluna cervical, compatível com queda de altura.', 'Hematoma em forma de palma de mão no lado esquerdo do peito, recente.', 'Dosagem de álcool no sangue: NEGATIVA (0,0 g/L). Sem odor de álcool.', 'Pulsos íntegros ao exame.'], conc: 'Queda acidental.', nota: 'Álcool ZERO. E a garrafa? Quem empurrou?'},
+dorinha: {nro: '1131/2017', vit: 'Maria das Dores, "Dorinha"', data: '26/12/2017 · entre 2h e 4h', loc: 'Residência da vítima, junto à porta de entrada', ach: ['Perfuração na nuca (região occipital), com diâmetro de cerca de dois dedos. Causa da morte.', 'Abdome afundado, com ausência parcial de órgãos internos.', 'Sem marcas de arcada dentária. Pesquisa de saliva e pelos: negativa.', 'Sem lesões de defesa. Unhas íntegras. Pulsos íntegros ao exame.'], conc: 'Lesões compatíveis com ataque de animal.', nota: 'Não foi cão. Mandaram trocar a conclusão.'},
+joana: {nro: '1138/2017', vit: 'Joana', data: '29/12/2017 · madrugada', loc: 'Residência da vítima, junto à porta de entrada', ach: ['Perfuração na nuca (região occipital), com diâmetro de cerca de dois dedos. Causa da morte.', 'Abdome afundado, com ausência parcial de órgãos internos.', 'Sem marcas de arcada dentária. Pesquisa de saliva e pelos: negativa.', 'Sem lesões de defesa. Pulsos íntegros ao exame.'], conc: 'Lesões compatíveis com ataque de animal.', nota: 'Igual à Dorinha. Exatamente igual.'},
+augusto: {nro: '0004/2018', vit: 'Augusto Moisés, 24 anos', data: '02/01/2018 · cerca de 4h30', loc: 'Rua, perto da casa da porta azul', ach: ['Perfuração na nuca (região occipital), com diâmetro de cerca de dois dedos. Causa da morte.', 'Abdome afundado, com ausência parcial de órgãos internos.', 'Arranhões profundos no antebraço esquerdo (lesões de defesa).', 'Resíduo de disparo de arma: POSITIVO na mão direita. Pulsos íntegros ao exame.'], conc: 'Lesões compatíveis com ataque de animal.', nota: 'Ele atirou. Nenhum sangue de bicho no local.'}
+};
+function paper(w, h, tint) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = tint || '#f1ebdc'; g.fillRect(0, 0, w, h); for (let i = 0; i < 7000; i++) { g.fillStyle = `rgba(80,60,30,${Math.random() * .05})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } const gr = g.createRadialGradient(w / 2, h / 2, h * .3, w / 2, h / 2, h * .85); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(90,60,20,.2)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#1b1815'; return [c, g]; }
+function wrap(g, tx, x, y, mw, lh) { let line = ''; for (const w of String(tx).split(' ')) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > mw && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+const TY = s => s + 'px "Special Elite", "Courier New", monospace', BB = s => '400 ' + s + 'px "Bebas Neue", Impact, sans-serif', HW = s => s + 'px Caveat, "Segoe Print", cursive';
+function stamp(g, x, y, tx, r) { g.save(); g.translate(x, y); g.rotate(r || -.1); g.strokeStyle = g.fillStyle = 'rgba(165,20,30,.78)'; g.lineWidth = 4; g.font = BB(30); const w = g.measureText(tx).width + 30; g.strokeRect(-w / 2, -30, w, 52); g.textAlign = 'center'; g.fillText(tx, 0, 7); g.restore(); g.fillStyle = '#1b1815'; }
+function laudoImg(L) {
+const [c, g] = paper(1000, 1300); g.font = BB(44); g.fillText('INSTITUTO MÉDICO LEGAL', 70, 100); g.font = TY(18); g.fillText('Núcleo Regional de Quixadá · Sertão Central', 70, 132); g.fillRect(70, 150, 860, 3);
+g.font = BB(32); g.fillText('LAUDO DE EXAME CADAVÉRICO Nº ' + L.nro, 70, 205); g.font = TY(20); let y = 258;
+[['Vítima', L.vit], ['Óbito', L.data], ['Local', L.loc], ['Perita', 'Dra. Helena Duarte, médica legista']].forEach(([a, b]) => { g.fillStyle = '#7a1c1c'; g.fillText(a + ':', 70, y); g.fillStyle = '#1b1815'; y = wrap(g, b, 210, y, 720, 28) + 8; });
+g.fillRect(70, y, 860, 1); y += 48; g.font = BB(28); g.fillText('ACHADOS', 70, y); y += 38; g.font = TY(20); L.ach.forEach((a, i) => { y = wrap(g, (i + 1) + '. ' + a, 70, y, 860, 29) + 12; });
+y += 10; g.font = BB(28); g.fillText('CONCLUSÃO', 70, y); y += 38; g.font = TY(21); y = wrap(g, L.conc, 70, y, 860, 30);
+g.strokeStyle = '#1b1815'; g.lineWidth = 2; g.beginPath(); g.moveTo(600, 1205); g.bezierCurveTo(650, 1170, 690, 1230, 740, 1190); g.bezierCurveTo(780, 1165, 820, 1215, 880, 1195); g.stroke(); g.font = TY(16); g.fillText('Dra. Helena Duarte · CRM-CE', 610, 1235);
+g.save(); g.translate(520, 1020); g.rotate(-.05); g.fillStyle = '#1d2a52'; g.font = HW(40); wrap(g, L.nota, 0, 0, 420, 42); g.restore(); stamp(g, 210, 1120, 'CÓPIA · RESERVADO', -.12); return c;
+}
+function memoImg(title, sub, lines, stp) { const [c, g] = paper(1000, 1300); g.font = BB(44); g.fillText(title, 70, 110); g.font = TY(17); wrap(g, sub, 70, 145, 860, 24); g.fillRect(70, 170, 860, 3); g.font = TY(21); let y = 230; lines.forEach(l => { if (l === '') { y += 18; return; } if (Array.isArray(l)) { g.font = TY(19); l.forEach((cell, i) => g.fillText(cell, 70 + [0, 230, 380][i], y)); y += 34; g.font = TY(21); return; } y = wrap(g, l, 70, y, 860, 31) + 6; }); if (stp) stamp(g, 760, 115, stp, .14); return c; }
+function noteImg(tx) { const [c, g] = paper(1000, 640, '#f7f3ea'); g.save(); g.translate(500, 330); g.rotate(-.04); g.textAlign = 'center'; g.fillStyle = '#1d2a52'; g.font = HW(96); g.fillText(tx, 0, 0); g.restore(); return c; }
+function cadImg(lines) { const c = document.createElement('canvas'); c.width = 1000; c.height = 1300; const g = c.getContext('2d'); g.fillStyle = '#fdfcf6'; g.fillRect(0, 0, 1000, 1300); g.fillStyle = '#9fc3e0'; for (let y = 120; y < 1300; y += 44) g.fillRect(0, y, 1000, 2); g.fillStyle = '#d66'; g.fillRect(90, 0, 3, 1300); g.fillStyle = '#1d2a52'; g.font = HW(34); let y = 158; lines.forEach(l => { y = wrap(g, l, 110, y, 840, 44) + 22; y = Math.ceil((y - 158) / 44) * 44 + 158; }); return c; }
+function loadImg(src) { return new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = src; }); }
+async function polImg(src, cap) { const i = await loadImg(src); const W = 1000, iw = W - 60, ih = Math.round(i.height * iw / i.width), c = document.createElement('canvas'); c.width = W; c.height = ih + 150; const g = c.getContext('2d'); g.fillStyle = '#f6f1e6'; g.fillRect(0, 0, W, c.height); g.drawImage(i, 30, 30, iw, ih); g.fillStyle = '#2a2a2a'; g.font = HW(46); g.fillText(cap, 50, ih + 105); return c; }
+function jpg(c, max, q) { let cv = c; if (c.width > max) { cv = document.createElement('canvas'); cv.width = max; cv.height = Math.round(c.height * max / c.width); cv.getContext('2d').drawImage(c, 0, 0, cv.width, cv.height); } return cv.toDataURL('image/jpeg', q); }
+async function fontsReady() { try { await Promise.all(['20px "Special Elite"', '40px Caveat', '40px "Bebas Neue"'].map(f => document.fonts.load(f))); } catch (e) {} }
+async function buildDocs() {
+await fontsReady(); const R = [];
+const add = (id, name, kind, c) => R.push({id: 's01' + id, name, kind, c});
+add('rel', 'Relatório VERITATIS', 'doc', memoImg('VERITATIS — ORDEM BRASILEIRA', 'Relatório preliminar de ocorrência · CE-040118 · Circulação restrita', ['Localidade: São João dos Queiroz, zona rural de Quixadá.', '', ['VÍTIMA', 'DATA', 'INFORMAÇÃO PRELIMINAR'], ['Toinho', '24/12', 'Queda da torre da igreja'], ['Dorinha', '26/12', 'Morte violenta'], ['Expedito', '28/12', 'Doença terminal'], ['Joana', '29/12', 'Morte violenta'], ['Raimundo', '31/12', 'Circunstâncias inconclusivas'], ['Augusto', '02/01', 'Morte violenta'], '', 'Observações: semelhanças entre determinadas lesões levantam suspeitas de atividade paranormal.', '', 'Objetivo operacional: identificar a ameaça, proteger a população e investigar possíveis atividades ocultistas.', '', 'Agente designado: Eos Callahan.'], 'CONFIDENCIAL'));
+for (const [id, f, n, cap] of [['f1', 'foto_rosto.jpg', 'Foto 1 · o rosto', 'foto 1'], ['f2', 'foto_pulso.jpg', 'Foto 2 · o pulso', 'foto 2'], ['f3', 'foto_caixao.jpg', 'Foto 3 · o caixão', 'foto 3'], ['f87', 'foto_ze_arnaldo_1987.jpg', 'Zé e Arnaldo, 1987', 'Quixadá, 1987']]) { try { add(id, n, 'foto', await polImg(IMG + f, cap)); } catch (e) {} }
+add('bil', 'O bilhete', 'bilhete', noteImg('Isso não foi cachorro.'));
+add('fia', 'Fiado da paróquia', 'evidencia', memoImg('BODEGA DO LINDOMAR · FIADO', 'Caderno de fiado · dezembro', ['PARÓQUIA (o padre pegou)', '', '14/12 — 9 potes de barro c/ tampa ..... R$ 45,00', '14/12 — 10 kg de sal grosso ......... R$ 18,00', '14/12 — 9 velas vermelhas grossas .. R$ 63,00', '14/12 — cera ........................ R$ 8,00', '', 'TOTAL ............................ R$ 134,00']));
+add('cad', 'Caderno do Augusto', 'evidencia', cadImg([...HANDS.h6.html.matchAll(/<p>(.*?)<\/p>/g)].map(m => m[1])));
+Object.entries(LAUDOS).forEach(([k, L]) => add('l' + k.slice(0, 6), 'Laudo · ' + (k === 'toinho' ? 'Toinho' : k === 'dorinha' ? 'Dorinha' : k === 'joana' ? 'Joana' : 'Augusto'), 'doc', laudoImg(L)));
+return R;
+}
+function mdb() { return new Promise(res => { try { const r = indexedDB.open('mesa-docs', 1); r.onupgradeneeded = () => { r.result.createObjectStore('lib', {keyPath: 'id'}); r.result.createObjectStore('got', {keyPath: 'k'}); }; r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }); }
+async function installDocs() {
+log('Preparando os arquivos da sessão…'); const docs = await buildDocs(), d = await mdb(); if (!d) { log('Não consegui abrir a biblioteca da Mesa.', true); return; }
+await new Promise(r => { const t = d.transaction('lib', 'readwrite'), st = t.objectStore('lib'); docs.forEach((x, i) => st.put({id: x.id, name: x.name, kind: x.kind, img: jpg(x.c, 1000, .82), uvText: '', uvPos: 'mid', uvImg: '', back: '', uvBack: '', ts: Date.now() - i * 1000})); t.oncomplete = r; t.onerror = r; });
+try { B().docsReload && await B().docsReload(); } catch (e) {}
+lsSet('docsOk', 1); log('📁 ' + docs.length + ' arquivos da Sessão 01 estão na sua biblioteca de pistas.', true); fillItens();
+}
+const DOCS_LIST = [['rel', 'Relatório VERITATIS', 'h1'], ['f1', 'Foto 1 · o rosto', 'h2a'], ['f2', 'Foto 2 · o pulso', 'h2b'], ['f3', 'Foto 3 · o caixão', 'h2c'], ['f87', 'Zé e Arnaldo, 1987', 'h4'], ['bil', 'O bilhete', 'h3'], ['fia', 'Fiado da paróquia', 'h5'], ['cad', 'Caderno do Augusto', 'h6'], ['ltoinho', 'Laudo · Toinho', 'l1'], ['ldorinh', 'Laudo · Dorinha', 'l2'], ['ljoana', 'Laudo · Joana', 'l3'], ['laugust', 'Laudo · Augusto', 'l4']];
+function fillItens() {
+const pg = $('[data-pg="itens"]', PN); if (!pg) return; const ok = ls('docsOk', 0);
+pg.innerHTML = `<h5>Arquivos da sessão</h5>${ok ? `<div class="hint">Estão na biblioteca de pistas da Mesa. <b>Entregar</b> abre a escolha de jogador: o arquivo fica no Inventário dele.</div>` : `<button class="au-go" data-inst="1" style="font-size:20px">📥 Pôr os arquivos na biblioteca da Mesa</button><div class="hint">Faça uma vez. Depois cada arquivo pode ser entregue pra um jogador e fica no Inventário dele.</div>`}
+${DOCS_LIST.map(d => `<div class="it"><div class="tx">${esc(d[1])}</div><button class="bt" data-h="${d[2]}" title="Mostra em tela cheia pra todos">🎬 Mostrar</button>${ok ? `<button class="bt v" data-give="s01${d[0]}">Entregar ▸</button>` : ''}</div>`).join('')}
+${ok ? '<button class="bt" data-inst="1" style="margin-top:6px">↻ Refazer os arquivos</button>' : ''}`;
+}
+const X = () => window.MesaX, HN = 'Dra. Helena Duarte';
+const phx = () => { try { return X()._dbg().H.ph || null; } catch (e) { return null; } };
+function helId() { const P = phx(); if (!P) return null; const f = Object.values(P.ids || {}).find(i => i && i.npc && i.name === HN); return f ? f.id : null; }
+function agents() { const P = phx(); if (!P) return []; return Object.entries(P.phones || {}).map(([key, ph]) => ({key, id: ph.id, name: (P.ids[ph.id] || {}).name || key})); }
+function helSetup() { if (!X() || !X()._send) { log('O celular da Mesa ainda não carregou.', true); return null; } let id = helId(); if (!id) { X()._send({k: 'p', op: 'mknpc', name: HN, num: '+55 88 9 9731-0417', bio: 'Médica legista · IML de Quixadá'}); id = helId(); } if (id) agents().forEach(a => X()._send({k: 'p', op: 'give', key: a.key, id})); return id; }
+const HM = [
+{tx: 'Agente? Aqui é a Helena Duarte, legista do IML de Quixadá. O Arnaldo me passou seu número.'},
+{tx: 'Não dá pra falar por ligação daqui. Vou mandar o que eu tenho. Não repassa pra ninguém.'},
+{l: 'toinho', tx: 'Toinho. Quebrou o pescoço na queda, sim. Mas tem marca de mão no peito e o álcool deu zero. Ele não estava bêbado.'},
+{l: 'dorinha', tx: 'Dorinha. Furo na nuca, do tamanho de dois dedos. Faltando órgãos. Nenhuma mordida, nenhuma saliva. Não foi cachorro.'},
+{l: 'joana', tx: 'Joana. Mesmo padrão. Exatamente o mesmo.'},
+{l: 'augusto', tx: 'Augusto. Igual, mas ele brigou: atirou e se defendeu. Não tinha sangue de bicho nenhum no chão.'},
+{tx: 'Expedito e Raimundo não passaram por mim. Morte em casa, atestado do posto. Ninguém pediu exame.'},
+{tx: 'O que me tira o sono: quando esses corpos saíram daqui, os pulsos estavam limpos. Nas fotos do velório tem um corte fino no pulso. Alguém fez isso depois, na arrumação do corpo.'},
+{tx: 'Mandaram eu escrever "ataque de animal". Eu escrevi. Mas guardei tudo. Apaga essas fotos depois.'}
+];
+let helT = [];
+async function helSend(i, toKey) { const id = helSetup(); if (!id) return; const m = HM[i]; if (!m) return; const tgts = agents().filter(a => !toKey || a.key === toKey); if (!tgts.length) { log('Nenhum agente com celular conectado ainda.', true); return; } let img = ''; if (m.l) { await fontsReady(); img = jpg(laudoImg(LAUDOS[m.l]), 720, .72); } tgts.forEach(a => { if (img) X()._send({k: 'p', op: 'send', as: id, to: a.id, tx: '', img}); X()._send({k: 'p', op: 'send', as: id, to: a.id, tx: m.tx}); }); log('Helena → ' + tgts.map(a => a.name).join(', ') + ': ' + m.tx.slice(0, 40) + '…'); }
+function helSendAll(toKey) { helT.forEach(clearTimeout); helT = HM.map((_, i) => setTimeout(() => helSend(i, toKey), i * 4500)); log('Helena vai mandar ' + HM.length + ' mensagens, uma a cada 4 segundos.'); }
+function fillHel() {
+const pg = $('[data-pg="hel"]', PN); if (!pg) return; const ag = agents();
+pg.innerHTML = `<h5>WhatsApp da Dra. Helena</h5><div class="hint">Ela aparece como contato no celular dos agentes (o celular da Mesa). As mensagens e os laudos chegam como WhatsApp de verdade. Pra responder como ela, abra o <b>Celular</b> da Mesa e escolha "Falando como: ${HN}".</div>
+<div class="row"><label>Mandar pra</label><select id="s1hTo"><option value="">Todos os agentes</option>${ag.map(a => `<option value="${esc(a.key)}">${esc(a.name)}</option>`).join('')}</select><button class="bt" data-hs="1">↻</button></div>
+<button class="au-go" data-hall="1" style="font-size:20px">💬 Helena manda tudo</button>
+<div class="row"><button class="bt" data-hset="1">Só criar o contato</button><button class="bt" data-hph="1">📱 Abrir o Celular da Mesa</button></div>
+<h5>Ou uma mensagem por vez</h5>${HM.map((m, i) => `<div class="it"><div class="tx">${m.l ? '📎 <b>laudo</b> · ' : ''}${esc(m.tx)}</div><button class="bt" data-hm="${i}">Enviar</button></div>`).join('')}
+<div class="hint">${ag.length ? ag.length + ' agente(s) com celular.' : 'Nenhum agente com celular ainda: eles precisam abrir o Celular uma vez.'}</div>`;
+}
+function docsBind() {
+PN.addEventListener('click', e => {
+if (e.target.closest('[data-inst]')) { installDocs(); return; }
+const gv = e.target.closest('[data-give]'); if (gv) { try { B().docGive ? B().docGive(gv.dataset.give) : toast('Atualize a página (Ctrl+F5) pra liberar o Entregar.'); } catch (er) {} return; }
+const to = () => { const s = $('#s1hTo'); return s ? s.value : ''; };
+if (e.target.closest('[data-hall]')) { helSendAll(to()); return; }
+const hm = e.target.closest('[data-hm]'); if (hm) { helSend(+hm.dataset.hm, to()); return; }
+if (e.target.closest('[data-hset]')) { if (helSetup()) log('Contato da Helena criado e entregue aos agentes.'); fillHel(); return; }
+if (e.target.closest('[data-hs]')) { fillHel(); return; }
+if (e.target.closest('[data-hph]')) { try { X().openPhone(); } catch (er) {} }
+});
+}
+let PN = null, panOn = false, ROT = null, cur = ls('scene', 'ab'), tab = ls('tab2', 'auto');
 function log(t, al) { if (!PN) return; const d = document.createElement('div'); if (al) d.className = 'al'; d.textContent = new Date().toLocaleTimeString().slice(0, 5) + '  ' + t; const L = $('.log', PN); L.prepend(d); while (L.children.length > 60) L.lastChild.remove(); if (al) toast(t); }
 function togglePanel(on) { buildPanel(); panOn = on ?? !panOn; PN.classList.toggle('on', panOn); build(); mount(); try { B().refresh(); } catch (e) {} }
 const yt = (n, a) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(n + ' ' + (a || ''));
 const sp = (n, a) => 'https://open.spotify.com/search/' + encodeURIComponent(n + ' ' + (a || ''));
-const TABS = [['cena', 'Cena'], ['ph', 'Celular'], ['tela', 'Tela'], ['som', 'Som'], ['itens', 'Itens'], ['npc', 'Pessoas'], ['fx', 'Terror'], ['pis', 'Pistas'], ['arq', 'Arquivos']];
+const TABS = [['auto', '▶ Sessão 1'], ['cena', 'Cena'], ['ph', 'Celular'], ['tela', 'Tela'], ['som', 'Som'], ['itens', 'Arquivos'], ['hel', 'Helena'], ['npc', 'Pessoas'], ['fx', 'Terror'], ['pis', 'Pistas'], ['arq', 'Áudios']];
 function buildPanel() {
 if (PN) return; ensureCSS();
 PN = document.createElement('aside'); PN.id = 's01P';
@@ -792,13 +1002,14 @@ const ib = e.target.closest('[data-do]'); if (ib) { const [t, v] = ib.dataset.do
 document.addEventListener('keydown', e => {
 if (!panOn || !isH() || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
 if (e.key === 'Escape' && V && V.classList.contains('on')) { cmd('clear'); }
+if (e.key === ' ' && tab === 'auto') { e.preventDefault(); autoGo(autoI); return; }
 if (e.key === ' ' && (cur === 'ab' || cur === 'c10') && tab === 'cena') { e.preventDefault(); cur === 'ab' ? abNext() : maeNext(); }
 });
-fillStatic(); goScene(cur); goTab(tab);
+fillStatic(); autoBind(); docsBind(); fillItens(); goScene(cur); goTab(tab);
 fetch(BASE + 'roteiro.html', {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => { ROT = t; renderScene(); }).catch(() => {});
 }
-function goScene(k) { cur = k; lsSet('scene', k); $$('[data-sc]', PN).forEach(b => b.classList.toggle('at', b.dataset.sc === k)); renderScene(); if (tab !== 'cena') goTab('cena'); }
-function goTab(k) { tab = k; lsSet('tab', k); $$('[data-tb]', PN).forEach(b => b.classList.toggle('at', b.dataset.tb === k)); $$('[data-pg]', PN).forEach(p => p.classList.toggle('at', p.dataset.pg === k)); if (k === 'arq') renderSlots(); if (k === 'ph') renderPhList(); }
+function goScene(k) { if (tab === 'auto' && PN) { const i = BEATS.findIndex(b => b.s === k); if (i >= 0) { autoI = i; lsSet('autoI', i); renderAuto(); } return; } cur = k; lsSet('scene', k); $$('[data-sc]', PN).forEach(b => b.classList.toggle('at', b.dataset.sc === k)); renderScene(); if (tab !== 'cena') goTab('cena'); }
+function goTab(k) { tab = k; lsSet('tab2', k); if (k === 'auto') renderAuto(); if (k === 'hel') fillHel(); $$('[data-tb]', PN).forEach(b => b.classList.toggle('at', b.dataset.tb === k)); $$('[data-pg]', PN).forEach(p => p.classList.toggle('at', p.dataset.pg === k)); if (k === 'arq') renderSlots(); if (k === 'ph') renderPhList(); }
 function trkHTML(k) {
 return (TRK[k] || []).map(x => x.t === 's' ? `<div class="it"><div class="tx">🎼 <b>${esc(x.n)}</b><small>trilha da Mesa · ${esc(x.u)}</small></div><button class="bt" data-mu="${x.id}">▶</button></div>`
 : x.t === 'x' ? `<div class="it"><div class="tx">🤫 <b>${esc(x.n)}</b><small>${esc(x.u)}</small></div><button class="bt" data-mx="1">⏹</button></div>`
