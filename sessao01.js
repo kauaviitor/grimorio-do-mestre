@@ -344,6 +344,24 @@ const CSS = `
 #s01P .au-it.dn{opacity:.4}
 #s01P .au-it.nx{border-color:var(--red,#c3161f);background:#2a0a0d;font-weight:700}
 #s01v .s1-laudo{max-height:86vh;max-width:90vw;box-shadow:0 26px 60px rgba(0,0,0,.8);transform:rotate(-.6deg);animation:s1drop .9s both}
+#s01P:not(.more) .tbs .mr,#s01P:not(.more) .scn{display:none}
+#s01P .tbs .mrb{background:none;border:0;padding:8px 9px;font-size:12px;font-weight:700;color:var(--mut,#8e8b93);margin-left:auto;white-space:nowrap}
+#s01P.more .tbs .mrb{color:var(--red2,#ff3b3b)}
+#s01P .tr-now{border:1px solid var(--line,#27272e);border-left:4px solid var(--red,#c3161f);border-radius:12px;padding:10px 12px;background:linear-gradient(90deg,#26090c,var(--p2,#18181c));display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;margin-bottom:10px}
+#s01P .tr-now small{font:800 10px Inter;letter-spacing:2px;color:var(--red2,#ff3b3b)}
+#s01P .tr-now b{grid-column:1;font-size:15px}
+#s01P .tr-stop{grid-column:2;grid-row:1/3;padding:10px 12px;border-radius:10px;background:var(--red,#c3161f);border:0;color:#fff;font-weight:800;font-size:13px}
+#s01P .tr-vol{display:grid;gap:6px;margin-bottom:6px}
+#s01P .tr-vol label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink,#ecebe8)}
+#s01P .tr-vol input{flex:1;accent-color:#c3161f}
+#s01P .tr-drop{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border:2px dashed #3a3a44;border-radius:12px;cursor:pointer;text-align:center}
+#s01P .tr-drop.ov,#s01P .tr-drop:hover{border-color:var(--red,#c3161f);background:#c3161f10}
+#s01P .tr-drop small{color:var(--mut,#8e8b93);font-size:11.5px}
+#s01P .tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#s01P .tr-b{text-align:left;padding:10px;border-radius:10px;background:var(--p2,#18181c);border:1px solid var(--line,#27272e);font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;min-width:0}
+#s01P .tr-b.on{border-color:var(--red2,#ff3b3b);background:#2a0a0d;box-shadow:0 0 14px rgba(195,22,31,.3)}
+#s01P .tr-it{display:flex;gap:4px;min-width:0}
+#s01P .tr-x{flex:none;width:32px;border-radius:10px;background:var(--p2,#18181c);border:1px solid var(--line,#27272e);color:var(--mut,#8e8b93)}
 #s01P kbd{background:#2a2521;border:1px solid #443a33;border-radius:4px;padding:0 4px;font-size:10.5px}
 `;
 function ensureCSS() { if ($('#s01css')) return; const s = document.createElement('style'); s.id = 's01css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -594,7 +612,7 @@ if (!AC) {
 let a = null; try { a = b && b.audio && b.audio(); } catch (e) {}
 if (a && a.ctx) { AC = a.ctx; MUSB = AC.createGain(); MUSB.connect(a.music || a.sfx); FXB = AC.createGain(); FXB.connect(a.sfx || a.music); }
 else { own = true; AC = new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createGain(); o.gain.value = .9; o.connect(AC.destination); MUSB = AC.createGain(); MUSB.connect(o); FXB = AC.createGain(); FXB.connect(o); }
-AMBB = AC.createGain(); AMBB.gain.value = .65; AMBB.connect(MUSB);
+AMBB = AC.createGain(); AMBB.gain.value = TV.amb; MUSB.gain.value = TV.mus; AMBB.connect(MUSB);
 }
 if (AC.state === 'suspended') AC.resume();
 return AC;
@@ -638,7 +656,7 @@ function reed(g, m, t, dur, v = .05) { const now = AC.currentTime + t; const out
 function bell(g, m, t, pan) { [1, 2.76, 5.4, 8.93].forEach((r, i) => env(g, {f: mtof(m) * r, t, a: .004, d: 7 / (i + 1), g: .08 / (i + 1), pan})); }
 function pad(g, ms, t, dur, v = .03) { const now = AC.currentTime + t; const out = AC.createGain(); out.gain.setValueAtTime(0, now); out.gain.linearRampToValueAtTime(v, now + Math.min(2.5, dur * .4)); out.gain.setValueAtTime(v, now + dur * .7); out.gain.linearRampToValueAtTime(0, now + dur + 2); const f = AC.createBiquadFilter(); f.frequency.value = 900; f.Q.value = .5; f.connect(out); out.connect(g); ms.forEach((m, j) => [0, .003].forEach((d, i) => { const o = AC.createOscillator(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = mtof(m) * (1 + d); const p = AC.createStereoPanner(); p.pan.value = (j - ms.length / 2) * .25; o.connect(p); p.connect(f); o.start(now); o.stop(now + dur + 2.2); })); }
 function music(id) {
-ac(); stopFileMus(1); stopMus(2); const g = AC.createGain(); g.gain.value = 0; g.connect(MUSB); const M = {id, g, nodes: [], tm: null}; let step = 0;
+ac(); stopFileMus(1); stopPl(1); stopSlot('musica'); stopMus(2); const g = AC.createGain(); g.gain.value = 0; g.connect(MUSB); const M = {id, g, nodes: [], tm: null}; let step = 0;
 const loop = (fn, ms) => { fn(step++); M.tm = setInterval(() => fn(step++), ms); };
 if (id === 'calma') { const ch = [[57, 64, 67, 71], [53, 60, 64, 69], [48, 55, 64, 67], [55, 62, 66, 71]]; loop(k => { ch.forEach((c, i) => pad(g, c, i * 8, 8, .022)); if (k % 2) [76, 74, 72].forEach((m, i) => mbox(g, m, 6 + i * 9, {v: .035, d: 4})); }, 32000); }
 if (id === 'alvorada') { const ch = [[50, 57, 62, 66], [48, 55, 62, 64], [43, 50, 59, 62], [45, 52, 61, 64]]; loop(() => { ch.forEach((c, i) => { pad(g, c, i * 7, 7, .02); [0, 1.5, 3, 4.5].forEach((o, j) => mbox(g, c[(j + 1) % 4] + 12, i * 7 + o + Math.random() * .1, {v: .028, d: 2.5, pan: (j - 1.5) * .3})); }); }, 28000); }
@@ -681,11 +699,11 @@ const playing = {};
 async function playSlot(k, {pan = 0, onEnd, onProg} = {}) {
 ac(); const f = await getSlot(k);
 if (!f) { log('Sem arquivo em "' + ((SLOTS.find(s => s[0] === k) || [])[1] || k) + '". Coloque na aba Arquivos.', true); return null; }
-stopSlot(k); const el = new Audio(URL.createObjectURL(f.blob)); const src = AC.createMediaElementSource(el); const p = AC.createStereoPanner(); p.pan.value = pan; src.connect(p); p.connect(FXB); el.play(); playing[k] = el;
+stopSlot(k); if (k === 'musica') { stopMus(1.5); stopFileMus(1.5); stopPl(1); } else Object.keys(playing).forEach(x => { if (x !== 'musica') stopSlot(x); }); const el = new Audio(URL.createObjectURL(f.blob)); const src = AC.createMediaElementSource(el); const p = AC.createStereoPanner(); p.pan.value = pan; src.connect(p); p.connect(FXB); el.play(); playing[k] = el;
 el.ontimeupdate = () => onProg && onProg(el.currentTime / (el.duration || 1)); el.onended = () => { delete playing[k]; onEnd && onEnd(); }; return el;
 }
 function stopSlot(k) { if (playing[k]) { playing[k].pause(); delete playing[k]; } }
-function stopAll() { ac(); stopFileMus(1); stopAmb(1); stopMus(1); S.stopRing(); S.heart(false); Object.keys(playing).forEach(stopSlot); log('Sons da sessão parados.'); }
+function stopAll() { ac(); stopFileMus(1); stopPl(1); stopAmb(1); stopMus(1); S.stopRing(); S.heart(false); Object.keys(playing).forEach(stopSlot); log('Sons da sessão parados.'); }
 
 let CK = {show: false, pr: false, d: 'Qui 04/01/2018', h: '06:00'};
 function sendClock() { cmd('clock', CK); const a = $('#s1ckD'), b = $('#s1ckH'); if (a) { a.value = CK.d; b.value = CK.h; } const s = $('#s1ckShow'), p = $('#s1ckPr'); if (s) { s.classList.toggle('on', CK.show); p.classList.toggle('on', CK.pr); } }
@@ -780,10 +798,10 @@ const AUTO = Object.assign({mus: true, amb: true}, ls('auto', {}));
 async function sceneMus(k, id) {
 ac(); if (!AUTO.mus) return;
 const f = await getSlot('trilha_' + k);
-if (f) { stopMus(2); stopFileMus(); const el = new Audio(URL.createObjectURL(f.blob)); el.loop = true; const src = AC.createMediaElementSource(el); const g = AC.createGain(); g.gain.value = 0; src.connect(g); g.connect(MUSB); el.play(); g.gain.linearRampToValueAtTime(1, AC.currentTime + 3); fileMus = {el, g}; log('Música da cena: ' + f.name); return; }
-stopFileMus(); if (id) { if (!curMus || curMus.id !== id) music(id); } else stopMus(3);
+if (f) { stopMus(2); stopFileMus(); stopPl(1); stopSlot('musica'); const el = new Audio(URL.createObjectURL(f.blob)); el.loop = true; const src = AC.createMediaElementSource(el); const g = AC.createGain(); g.gain.value = 0; src.connect(g); g.connect(MUSB); el.play(); g.gain.linearRampToValueAtTime(1, AC.currentTime + 3); fileMus = {el, g}; log('Música da cena: ' + f.name); return; }
+stopFileMus(); stopPl(1); stopSlot('musica'); if (id) { if (!curMus || curMus.id !== id) music(id); } else stopMus(3);
 }
-function enter(k, ambId, musId) { sceneClock(k); cardSend(...CARDS[k]); if (AUTO.amb) { if (ambId) amb(ambId); else stopAmb(); } sceneMus(k, musId); }
+function enter(k, ambId, musId) { cmd('clear'); S.stopRing(); Ph.show = false; Ph.screen = 'lock'; sceneClock(k); cardSend(...CARDS[k]); if (AUTO.amb) { if (ambId) amb(ambId); else stopAmb(); } sceneMus(k, musId); }
 const BT = (s, t, n, go) => ({s, t, n, go});
 const ABN = ['Narre: Recife, madrugada. O Eos sozinho no quarto.', 'O lugar e a hora aparecem letra por letra.', 'O celular surge no meio da tela.', 'Ele vibra e toca. O jogador pode atender ou recusar na própria tela.', 'Use se ele ignorar. Vira ligação perdida.', '', '', '', '', 'O e-mail abre no celular de todos.', 'Fim do prólogo.'];
 const BEATS = [
@@ -958,18 +976,53 @@ if (e.target.closest('[data-hs]')) { fillHel(); return; }
 if (e.target.closest('[data-hph]')) { try { X().openPhone(); } catch (er) {} }
 });
 }
+let PLS = ls('pl', []), plCur = null;
+const TV = Object.assign({mus: .8, amb: .65, loop: true}, ls('tv', {}));
+function applyVol() { if (!AC) return; MUSB.gain.value = TV.mus; AMBB.gain.value = TV.amb; }
+function stopPl(fade = 1.5) { if (!plCur) return; const m = plCur; plCur = null; try { const n = AC.currentTime; m.g.gain.cancelScheduledValues(n); m.g.gain.setValueAtTime(m.g.gain.value, n); m.g.gain.linearRampToValueAtTime(0, n + fade); } catch (e) {} setTimeout(() => { m.el.pause(); try { m.g.disconnect(); } catch (e) {} }, fade * 1000 + 150); markTr(); }
+async function playPl(id) { ac(); if (plCur && plCur.id === id) { stopPl(); return; } const f = await getSlot('pl_' + id); if (!f) { log('Música não encontrada. Adicione de novo.', true); return; } stopMus(1.5); stopFileMus(1.5); stopSlot('musica'); stopPl(1); const el = new Audio(URL.createObjectURL(f.blob)); el.loop = !!TV.loop; const src = AC.createMediaElementSource(el); const g = AC.createGain(); g.gain.value = 0; src.connect(g); g.connect(MUSB); el.play(); g.gain.linearRampToValueAtTime(1, AC.currentTime + 2); el.onended = () => { if (plCur && plCur.el === el) { plCur = null; markTr(); } }; plCur = {id, el, g, name: f.name}; log('🎵 ' + f.name); markTr(); }
+async function addPl(files) { let n = 0; for (const f of files) { if (!/^audio\//.test(f.type) && !/\.(mp3|wav|ogg|m4a|aac|flac|webm)$/i.test(f.name)) continue; const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); await setSlot('pl_' + id, {name: f.name, blob: f}); PLS.push({id, n: f.name.replace(/\.[^.]+$/, '')}); n++; } lsSet('pl', PLS); if (n) log(n + ' música(s) adicionada(s).'); fillTrilha(); }
+async function delPl(id) { if (plCur && plCur.id === id) stopPl(.3); await setSlot('pl_' + id, null); PLS = PLS.filter(x => x.id !== id); lsSet('pl', PLS); fillTrilha(); }
+function nowTxt() { const a = []; if (plCur) a.push('🎵 ' + plCur.name.replace(/\.[^.]+$/, '')); else if (fileMus) a.push('🎵 música da cena'); else if (curMus) a.push('🎼 ' + ((MUS.find(x => x[0] === curMus.id) || [])[1] || curMus.id)); else if (playing.musica) a.push('🎵 minha música'); if (curAmb) a.push('🌬 ' + ((AMBS.find(x => x[0] === curAmb.id) || [])[1] || '')); return a.join('  ·  ') || 'Silêncio'; }
+function markTr() { if (!PN) return; const e = $('#s1now', PN); if (e) e.textContent = nowTxt(); $$('[data-pl]', PN).forEach(b => b.classList.toggle('on', !!plCur && b.dataset.pl === plCur.id)); markMus(); markAmb(); }
+setInterval(() => { if (PN && tab === 'trilha') markTr(); }, 1000);
+function fillTrilha() {
+const pg = $('[data-pg="trilha"]', PN); if (!pg) return;
+pg.innerHTML = `<div class="tr-now"><small>TOCANDO AGORA</small><b id="s1now">${esc(nowTxt())}</b><button class="tr-stop" data-trs="1">⏹ Parar tudo</button></div>
+<div class="tr-vol"><label>🎵 Música <input type="range" min="0" max="1" step=".01" value="${TV.mus}" data-tv="mus"></label><label>🌬 Ambiente <input type="range" min="0" max="1" step=".01" value="${TV.amb}" data-tv="amb"></label></div>
+<h5>Suas músicas</h5>
+<label class="tr-drop" id="s1drop"><input type="file" accept="audio/*" multiple hidden data-pladd="1"><b>＋ Adicionar músicas</b><small>ou arraste os arquivos aqui (mp3, wav, ogg…)</small></label>
+<div class="row" style="margin:6px 0"><label class="au-ck"><input type="checkbox" data-tloop="1" ${TV.loop ? 'checked' : ''}> Repetir a música</label></div>
+<div class="tr-grid">${PLS.map(p => `<div class="tr-it"><button class="tr-b" data-pl="${p.id}" title="${esc(p.n)}">▶ ${esc(p.n)}</button><button class="tr-x" data-pld="${p.id}" title="Tirar">✕</button></div>`).join('') || '<div class="hint" style="grid-column:1/3">Nenhuma ainda. Quando você toca uma música nova, a anterior para sozinha.</div>'}</div>
+<h5>Trilha da Mesa</h5><div class="tr-grid">${MUS.map(m => `<button class="tr-b" data-mu="${m[0]}" title="${esc(m[2])}">🎼 ${esc(m[1])}</button>`).join('')}</div>
+<h5>Som ambiente</h5><div class="tr-grid">${AMBS.map(a => `<button class="tr-b" data-amb="${a[0]}">🌬 ${a[1]}</button>`).join('')}<button class="tr-b" data-ambo="1">🤫 Sem ambiente</button></div>`;
+markTr();
+const dz = $('#s1drop', pg); dz.ondragover = e => { e.preventDefault(); dz.classList.add('ov'); }; dz.ondragleave = () => dz.classList.remove('ov'); dz.ondrop = e => { e.preventDefault(); dz.classList.remove('ov'); addPl([...e.dataTransfer.files]); };
+}
+function trilhaBind() {
+PN.addEventListener('click', e => {
+const p = e.target.closest('[data-pl]'); if (p) { playPl(p.dataset.pl); return; }
+const d = e.target.closest('[data-pld]'); if (d) { delPl(d.dataset.pld); return; }
+if (e.target.closest('[data-trs]')) { stopAll(); setTimeout(markTr, 50); return; }
+if (e.target.closest('[data-ambo]')) { ac(); stopAmb(); setTimeout(markTr, 50); return; }
+if (e.target.closest('[data-more]')) { PN.classList.toggle('more'); lsSet('more', PN.classList.contains('more') ? 1 : 0); return; }
+if (e.target.closest('[data-mu],[data-amb]')) setTimeout(markTr, 60);
+});
+PN.addEventListener('change', e => { if (e.target.matches('[data-pladd]')) { addPl([...e.target.files]); e.target.value = ''; } if (e.target.matches('[data-tloop]')) { TV.loop = e.target.checked; lsSet('tv', TV); if (plCur) plCur.el.loop = TV.loop; } });
+PN.addEventListener('input', e => { const v = e.target.closest('[data-tv]'); if (v) { ac(); TV[v.dataset.tv] = +v.value; lsSet('tv', TV); applyVol(); } });
+}
 let PN = null, panOn = false, ROT = null, cur = ls('scene', 'ab'), tab = ls('tab2', 'auto');
 function log(t, al) { if (!PN) return; const d = document.createElement('div'); if (al) d.className = 'al'; d.textContent = new Date().toLocaleTimeString().slice(0, 5) + '  ' + t; const L = $('.log', PN); L.prepend(d); while (L.children.length > 60) L.lastChild.remove(); if (al) toast(t); }
 function togglePanel(on) { buildPanel(); panOn = on ?? !panOn; PN.classList.toggle('on', panOn); build(); mount(); try { B().refresh(); } catch (e) {} }
 const yt = (n, a) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(n + ' ' + (a || ''));
 const sp = (n, a) => 'https://open.spotify.com/search/' + encodeURIComponent(n + ' ' + (a || ''));
-const TABS = [['auto', '▶ Sessão 1'], ['cena', 'Cena'], ['ph', 'Celular'], ['tela', 'Tela'], ['som', 'Som'], ['itens', 'Arquivos'], ['hel', 'Helena'], ['npc', 'Pessoas'], ['fx', 'Terror'], ['pis', 'Pistas'], ['arq', 'Áudios']];
+const TABS = [['auto', '▶ Sessão'], ['trilha', '🎵 Trilha'], ['itens', '📁 Arquivos'], ['hel', '💬 Helena'], ['cena', 'Roteiro', 1], ['ph', 'Celular', 1], ['tela', 'Tela', 1], ['som', 'Efeitos', 1], ['npc', 'Pessoas', 1], ['fx', 'Terror', 1], ['pis', 'Pistas', 1], ['arq', 'Áudios', 1]];
 function buildPanel() {
 if (PN) return; ensureCSS();
 PN = document.createElement('aside'); PN.id = 's01P';
 PN.innerHTML = `<div class="hd"><div class="k">LOCKE &amp; KEY · SESSÃO 01</div><div class="t"><span>O Choro dos Inocentes</span><button class="x" data-x="black" title="Tela preta (Esc)">⬛</button><button class="x" data-x="stop" title="Parar sons">🔇</button><button class="x" data-x="close" title="Fechar">✕</button></div></div>
 <div class="scn">${SCENES.map(s => `<button data-sc="${s[0]}" title="${esc(s[2])}">${s[1]}</button>`).join('')}</div>
-<div class="tbs">${TABS.map(t => `<button data-tb="${t[0]}">${t[1]}</button>`).join('')}</div>
+<div class="tbs">${TABS.map(t => `<button data-tb="${t[0]}" class="${t[2] ? 'mr' : ''}">${t[1]}</button>`).join('')}<button class="mrb" data-more="1">⋯ Mais</button></div>
 <div class="bd">${TABS.map(t => `<div class="pg" data-pg="${t[0]}"></div>`).join('')}</div><div class="log"></div>`;
 document.body.appendChild(PN);
 PN.addEventListener('click', e => {
@@ -1005,11 +1058,11 @@ if (e.key === 'Escape' && V && V.classList.contains('on')) { cmd('clear'); }
 if (e.key === ' ' && tab === 'auto') { e.preventDefault(); autoGo(autoI); return; }
 if (e.key === ' ' && (cur === 'ab' || cur === 'c10') && tab === 'cena') { e.preventDefault(); cur === 'ab' ? abNext() : maeNext(); }
 });
-fillStatic(); autoBind(); docsBind(); fillItens(); goScene(cur); goTab(tab);
+if (ls('more', 0)) PN.classList.add('more'); fillStatic(); autoBind(); docsBind(); trilhaBind(); fillItens(); goScene(cur); goTab(tab);
 fetch(BASE + 'roteiro.html', {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => { ROT = t; renderScene(); }).catch(() => {});
 }
 function goScene(k) { if (tab === 'auto' && PN) { const i = BEATS.findIndex(b => b.s === k); if (i >= 0) { autoI = i; lsSet('autoI', i); renderAuto(); } return; } cur = k; lsSet('scene', k); $$('[data-sc]', PN).forEach(b => b.classList.toggle('at', b.dataset.sc === k)); renderScene(); if (tab !== 'cena') goTab('cena'); }
-function goTab(k) { tab = k; lsSet('tab2', k); if (k === 'auto') renderAuto(); if (k === 'hel') fillHel(); $$('[data-tb]', PN).forEach(b => b.classList.toggle('at', b.dataset.tb === k)); $$('[data-pg]', PN).forEach(p => p.classList.toggle('at', p.dataset.pg === k)); if (k === 'arq') renderSlots(); if (k === 'ph') renderPhList(); }
+function goTab(k) { tab = k; lsSet('tab2', k); if (k === 'auto') renderAuto(); if (k === 'hel') fillHel(); if (k === 'trilha') fillTrilha(); $$('[data-tb]', PN).forEach(b => b.classList.toggle('at', b.dataset.tb === k)); $$('[data-pg]', PN).forEach(p => p.classList.toggle('at', p.dataset.pg === k)); if (k === 'arq') renderSlots(); if (k === 'ph') renderPhList(); }
 function trkHTML(k) {
 return (TRK[k] || []).map(x => x.t === 's' ? `<div class="it"><div class="tx">🎼 <b>${esc(x.n)}</b><small>trilha da Mesa · ${esc(x.u)}</small></div><button class="bt" data-mu="${x.id}">▶</button></div>`
 : x.t === 'x' ? `<div class="it"><div class="tx">🤫 <b>${esc(x.n)}</b><small>${esc(x.u)}</small></div><button class="bt" data-mx="1">⏹</button></div>`
